@@ -1,0 +1,1252 @@
+% =====================================================================
+%  espacios-vectoriales.tex — Unidad: Espacios vectoriales
+%  Requiere apuntes.sty (estilo/ en la raíz del repo; ver README).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{apuntes}
+
+% ---------- Macros propias de esta materia (solo si hacen falta) ----------
+\newcommand{\M}{\mathcal{M}}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Int}{Int}
+\newcommand{\subsev}{\underset{\text{sev}}{\subset}}
+\DeclareMathOperator{\coord}{coord}
+
+% ---------- Metadatos ----------
+\materia{GAL 1}
+\curso{Teórico}
+\unidad{Espacios vectoriales}
+\periodo{Clases 17 a 24 --- 2026}
+\hypersetup{pdfauthor={Santiago Trujillo}}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{center}
+  {\normalsize Santiago Trujillo\par}
+\end{center}
+\vspace{0.5em}
+\tableofcontents
+
+% =====================================================================
+%  CLASES — cada clase nueva se agrega AL FINAL, sin tocar las anteriores
+% =====================================================================
+
+\clase{17}{}{Cuerpos y espacios vectoriales}
+
+\subsection{\texorpdfstring{Cuerpo $(\Q,\R,\C,\dots)$}{Cuerpo (Q, R, C, ...)}}
+
+\begin{definicion}
+Un cuerpo es un conjunto $\K$ equipado con operaciones $+$, $\times$ tales que:
+\begin{itemize}
+  \item Suma es asociativa y conmutativa:
+  \begin{align*}
+  (\alpha+\beta)+\gamma&=\alpha+(\beta+\gamma)\\
+  \alpha+\beta&=\beta+\alpha
+  \end{align*}
+  \item Suma tiene elemento neutro $0\in\K$:
+  \[
+  \alpha+0=\alpha
+  \]
+  \item Cada elemento $\alpha\in\K$ tiene opuesto $-\alpha\in\K$
+  \[
+  \alpha+(-\alpha)=0
+  \]
+  Esto permite definir la resta:
+  \[
+  \alpha-\beta:=\alpha+(-\beta)
+  \]
+  \item multiplicación es asociativo y conmutativo:
+  \begin{align*}
+  (\alpha\beta)\gamma&=\alpha(\beta\gamma)\\
+  \alpha\beta&=\beta\alpha
+  \end{align*}
+  \item multiplicación tiene elemento neutro $1\neq0$ $(1\in\K)$
+  \[
+  1\alpha=\alpha
+  \]
+  \item multiplicación es distributivo respecto a suma:
+  \[
+  \alpha(\beta+\gamma)=\alpha\beta+\alpha\gamma
+  \]
+  \item Cada elemento $\alpha\neq0$ tiene inversa $\alpha^{-1}\in\K$
+  \[
+  \alpha\alpha^{-1}=1
+  \]
+  Esto permite definir la división $\alpha/\beta$ por
+  \[
+  \alpha/\beta:=\alpha\cdot\beta^{-1}\qquad(\text{si }\beta\neq0)
+  \]
+\end{itemize}
+\end{definicion}
+
+\subsubsection*{Ejemplos y contraejemplos}
+
+\begin{itemize}
+  \item $\N$ no es un cuerpo pues $1\in\N$ no tiene opuesto (en $\N$).
+  \item $\Z$ no es un cuerpo, pues $2\in\Z$ no tiene inverso ($\Z$ es un anillo).
+  \item $\Q$, $\R$, $\C$ (complejos) son cuerpos.
+  \item El conjunto $\Z_2=\{0,1\}$ con la suma y el producto definido por:
+  \begin{center}
+  \begin{tabular}{c|cc}
+  $+$&0&1\\\hline
+  0&0&1\\
+  1&1&0
+  \end{tabular}
+  \qquad\qquad
+  \begin{tabular}{c|cc}
+  $\times$&0&1\\\hline
+  0&0&0\\
+  1&0&1
+  \end{tabular}
+  \end{center}
+  es un cuerpo
+  \item El conjunto $\Z_3=\{0,1,2\}$
+  \begin{center}
+  \begin{tabular}{c|ccc}
+  $+$&0&1&2\\\hline
+  0&0&1&2\\
+  1&1&2&0\\
+  2&2&0&1
+  \end{tabular}
+  \qquad\qquad
+  \begin{tabular}{c|ccc}
+  $\times$&0&1&2\\\hline
+  0&0&0&0\\
+  1&0&1&2\\
+  2&0&2&1
+  \end{tabular}
+  \end{center}
+  es un cuerpo.
+  \[
+  -0=0,\qquad-1=2,\qquad-2=1
+  \]
+\end{itemize}
+
+\subsection{Espacios vectoriales}
+
+\begin{definicion}
+Un espacio vectorial es una cuádrupla $(\K,V,+,\cdot)$ donde:
+\begin{itemize}
+  \item $\K$ es un cuerpo, cuyos elementos se llaman \underline{escalares}
+  \item $V$ es un conjunto no vacío, cuyos elementos se llaman \underline{vectores}
+  \item Una operación $(+):V\times V\to V$ \quad («suma de vectores»)
+  \item Otra operación $(\cdot):\K\times V\to V$ \quad («producto de un vector por un escalar»)
+\end{itemize}
+Además, la suma cumple los siguientes axiomas:
+\begin{enumerate}[label=(S\arabic*)]
+  \item $(u+v)+w=u+(v+w)$ \quad (para todos $u,v,w\in V$)
+  \item $u+v=v+u$ \quad (para todos $u,v\in V$)
+  \item $(+)$ tiene elemento neutro: $\vec0\in V$
+  \[
+  u+\vec0=\vec0+u=u
+  \]
+  \item Cada vector $u\in V$ tiene opuesto $-u\in V$
+  \[
+  u+(-u)=(-u)+u=\vec0
+  \]
+\end{enumerate}
+Y el producto «externo» cumple los siguientes axiomas:
+\begin{enumerate}[label=(P\arabic*)]
+  \item $\alpha\cdot(\beta\cdot u)=(\underset{\mathclap{\substack{\uparrow\\\text{producto del cuerpo }\K}}}{\alpha\beta})\cdot u$
+  \vspace{1.2em}
+  \item $1\cdot u=u$
+  \item $\alpha(u+v)=\alpha\cdot u+\alpha\cdot v$
+  \item $(\alpha+\beta)\cdot u=\alpha\cdot u+\beta\cdot u$
+\end{enumerate}
+Para todos $\alpha,\beta\in\K$ y $u,v\in V$
+\end{definicion}
+
+Terminología: Un espacio vectorial cuyo cuerpo de escalares es $\K$ se llama un \underline{espacio} \underline{vectorial} \underline{sobre $\K$} (o un $\K$-espacio vectorial)
+
+\begin{ejemplo}\leavevmode
+\begin{itemize}
+  \item El espacio de las $n$-uplas $\R^n$ (o $\K^n$).
+  \begin{align*}
+  (\alpha_1,\dots,\alpha_n)+(\beta_1,\dots,\beta_n)&=(\alpha_1+\beta_1,\dots,\alpha_n+\beta_n)\\
+  \alpha\cdot(\beta_1,\dots,\beta_n)&=(\alpha\beta_1,\dots,\alpha\beta_n)
+  \end{align*}
+  \item El conjunto $V=\M_{m\times n}(\K)$ es un espacio vectorial sobre $\K$.
+  \item Dado un intervalo $I\subset\R$:
+  \begin{itemize}
+    \item[--] El conjunto $\R^I$ de todas las funciones de $I$ a $\R$.
+    \[
+    \R^I=\{f:I\to\R\}
+    \]
+    es un espacio vectorial:
+    \begin{align*}
+    (f+g)(x)&=f(x)+g(x)&&(x\in I)\\
+    (\alpha\cdot f)(x)&=\alpha\times f(x)&&(x\in I)
+    \end{align*}
+    \item[--] El conjunto $C^0(I,\R)=\{f:I\to\R\text{ continuas}\}$ es un espacio vectorial sobre $\R$
+    \item[--] El conjunto $\Der(I,\R)$$=\{f:I\to\R\text{ derivable}\}$ es otro espacio vectorial sobre $\R$.
+    \item[--] El conjunto $\Int(I,\R)=\{f:I\to\R\text{ integrables}\}$ es otro espacio vectorial sobre $\R$
+  \end{itemize}
+  \item El conjunto $\R[x]$ de los polinomios es un espacio vectorial.
+\end{itemize}
+\end{ejemplo}
+
+% =====================================================================
+\clase{18}{}{Propiedades y subespacios}
+
+\subsection{Propiedades de los espacios vectoriales}
+
+\begin{proposicion}
+En todo espacio vectorial $(\K,V,+,\cdot)$
+\begin{enumerate}[label=(\arabic*)]
+  \item El neutro $\vec0$ es único
+  \item Para todo vector $u\in V$, su opuesto $-u$ es único.
+\end{enumerate}
+\end{proposicion}
+
+\begin{demo}[Demostración de (1)]
+Supongamos que $V$ tenga dos neutros $\vec0$ y $\overleftarrow{0}$. Es decir:
+\begin{align*}
+u+\vec0&=u\quad(\forall u\in V)\quad\text{(a)}\\
+u+\overleftarrow{0}&=u\quad(\forall u\in V)\quad\text{(b)}
+\end{align*}
+Entonces:
+\[
+\vec0\underset{\text{(b)}}{=}\vec0+\overleftarrow{0}=\overleftarrow{0}+\vec0\underset{\text{(a)}}{=}\overleftarrow{0}
+\]
+\end{demo}
+
+\begin{demo}[Demostración de (2)]
+Supongamos que $u\in V$ tenga dos opuestos: $-u$, ${\sim}u$
+\begin{align*}
+u+(-u)&=\vec0\quad\text{(a)}\\
+u+({\sim}u)&=\vec0\quad\text{(b)}
+\end{align*}
+Entonces:
+\begin{align*}
+(-u)=(-u)+\vec0&\underset{\text{(b)}}{=}(-u)+\bigl(u+({\sim}u)\bigr)=\bigl((-u)+u\bigr)+({\sim}u)\\
+&\underset{\text{(a)}}{=}\vec0+({\sim}u)\\
+&=({\sim}u)
+\end{align*}
+\end{demo}
+
+\begin{proposicion}
+En todo espacio vectorial $(\K,V,+,\cdot)$:
+\begin{enumerate}[label=(\arabic*)]
+  \item Si $u+w=v+w$, entonces $u=v$
+  \item Si $\alpha\cdot u=\alpha\cdot v$ y $\boxed{\alpha\neq0}$ entonces $u=v$
+  \item $0\cdot u=\vec0$
+  \item $\underbrace{(-1)}_{\K}\cdot u=-u$
+\end{enumerate}
+\end{proposicion}
+
+\begin{demo}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+  \item Supongamos: $u+w=v+w$
+  \begin{align*}
+  \text{entonces}\quad&(u+w)+(-w)=(v+w)+(-w)\\
+  \text{entonces}\quad&u+\bigl(w+(-w)\bigr)=v+\bigl(w+(-w)\bigr)\\
+  \text{entonces}\quad&u+\vec0=v+\vec0\\
+  &u=v
+  \end{align*}
+  \item Supongamos: $\alpha\cdot u=\alpha\cdot v$ \quad $(\alpha\neq0)$
+  \begin{align*}
+  \text{entonces:}\quad\alpha^{-1}\cdot(\alpha\cdot u)&=\alpha^{-1}\cdot(\alpha\cdot v)\\
+  (\alpha^{-1}\alpha)\cdot u&=(\alpha^{-1}\alpha)\cdot v\\
+  1\cdot u&=1\cdot v\\
+  u&=v
+  \end{align*}
+  \item $\vec0+0\cdot u=0\cdot u=(0+0)\cdot u=0\cdot u+0\cdot u$
+  \begin{align*}
+  \text{Luego:}\quad\vec0+\cancel{0\cdot u}&=0\cdot u+\cancel{0\cdot u}\\
+  \vec0&=0\cdot u
+  \end{align*}
+\end{enumerate}
+\end{demo}
+
+\begin{demo}[Demostración de (4)]
+Se observa que:
+\[
+u+(-1)\cdot u=1\cdot u+(-1)\cdot u=\underbrace{\bigl(1+(-1)\bigr)}_{0}\cdot u=0\cdot u=\vec0
+\]
+Luego: $(-1)\cdot u$ es el opuesto de $u$
+
+Por unicidad: $(-1)\cdot u=-u$
+\end{demo}
+
+\subsection{Subespacios vectoriales}
+
+\begin{definicion}
+Sea $V=(V,\K,+,\cdot)$ un espacio vectorial
+
+Se dice que un subconjunto $S\subset V$ es un subespacio vectorial (sev) de $V$ cuando:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\vec0\in S$
+  \item si $u,v\in S$, entonces $u+v\in S$ \quad $\begin{pmatrix}S\text{ es estable}\\\text{por suma}\end{pmatrix}$
+  \item si $u\in S$, entonces $\alpha\cdot u\in S$ para todo $\alpha\in\K$.
+\end{enumerate}
+\end{definicion}
+
+\begin{notacion}
+$S\underset{\text{sev}}{\subset}V$
+\end{notacion}
+
+\begin{proposicion}
+Un subconjunto $S\subset V$ es un sev de $V$ si y sólo si:
+\begin{enumerate}[label=(\arabic*)]
+  \item $S\neq\emptyset$
+  \item $\forall\alpha,\beta\in\K$, $\forall u,v\in S$, \quad $\alpha\cdot u+\beta\cdot v\in S$
+\end{enumerate}
+\end{proposicion}
+
+\begin{observacion}
+Todo espacio vectorial $V$ tiene al menos 2 subespacios vectoriales:
+\begin{itemize}
+  \item $V\underset{\text{sev}}{\subset}V$: subespacio lleno
+  \item $\{\vec0\}\underset{\text{sev}}{\subset}V$: subespacio nulo
+\end{itemize}
+\end{observacion}
+
+\begin{observacion}
+todo sev $S\subset V$ se puede ver como un espacio vectorial.
+\end{observacion}
+
+\subsubsection*{Ejemplos de subespacios}
+
+\begin{itemize}
+  \item En $\R^3$, los subespacios vectoriales son
+  \begin{itemize}
+    \item[--] $\{(0,0,0)\}$: espacio nulo
+    \item[--] Cualquier recta que pasa por el origen
+    \item[--] Cualquier plano que pasa por el origen
+    \item[--] $\R^3\subset\R^3$: espacio lleno
+  \end{itemize}
+\end{itemize}
+
+% =====================================================================
+\clase{19}{}{Subespacios y combinaciones lineales}
+
+\subsection{Subespacios vectoriales}
+
+En lo que sigue, $V$ es un espacio vectorial sobre un cuerpo $\K$
+
+\begin{definicion}
+Un conjunto $S\subset V$ es un subespacio vectorial de $V$ cuando:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\vec0\in S$
+  \item Si $u,v\in S$, entonces $u+v\in S$
+  \item Si $v\in S$, entonces $\alpha\cdot v\in S$ \quad $(\forall\alpha\in\K)$
+\end{enumerate}
+\end{definicion}
+
+\begin{proposicion}
+$S\subset V$ es un subespacio vectorial de $V$ si y sólo si
+\begin{enumerate}[label=(\roman*)]
+  \item $S\neq\emptyset$
+  \item Si $u,v\in S$, entonces $\alpha\cdot u+\beta\cdot v\in S$ \quad $(\forall\alpha,\beta\in\K)$
+\end{enumerate}
+\end{proposicion}
+
+\begin{observacion}
+Dos subespacios vectoriales notables
+\begin{enumerate}[label=(\arabic*)]
+  \item $S=V$ (subespacio lleno)
+  \item $S=\{0\}$ (subespacio nulo)
+\end{enumerate}
+\end{observacion}
+
+\begin{observacion}
+Cada subespacio vectorial $S\subset V$ también constituye un espacio vectorial
+\end{observacion}
+
+\subsubsection*{Ejemplos}
+
+\begin{itemize}
+  \item Subespacio de $\R^3$
+  \begin{itemize}
+    \item[--] El subespacio nulo $\{0\}$.
+    \item[--] Cada recta que pasa por el origen («recta vectorial»)
+    \item[--] Cada plano que pasa por el origen («plano vectorial»)
+    \item[--] El espacio lleno $S=\R^3$
+  \end{itemize}
+  \item Subespacios de $\K^n$\dots
+
+  $\rightarrow$ de dimensión $0$ a $n$ (similar al caso anterior)
+  \item Subespacios de $\M_{n\times n}(\K)$ (cuadradas)
+  \[
+  S_1=\{A\in\M_{n\times n}(\K):A^t=A\}\subsev\M_{n\times n}(\K)
+  \]
+  (matrices simétricas)
+  \[
+  S_2=\{A\in\M_{n\times n}(\K):A^t=-A\}\subsev\M_{n\times n}(\K)
+  \]
+  (matrices antisimétricas)
+  \item Subespacios de $\R^I=\{f:I\to\R\text{ función}\}$ \quad (donde $I\subset\R$ intervalo)
+  \begin{align*}
+  C^0(I,\R)&=\{f:I\to\R\text{ continua}\}\subsev\R^I\\
+  \Der(I,\R)&=\{f:I\to\R\text{ derivable}\}\subsev\R^I
+  \end{align*}
+  \[
+  \Der(I,\R)\subsev C^0(I,\R)\subsev\R^I
+  \]
+  \[
+  C^1(I,\R)=\{f\in C^0(I,\R):f'\text{ existe y es continua}\}\subsev\R^I
+  \]
+  De modo análogo, se define $C^k(I,\R)$ \quad $(k\in\N)$
+  \item Subespacios de $\R[x]=\{p(x)\text{ polinomio}\}$
+  \begin{itemize}
+    \item[--] El conjunto de los polinomios de grado $n$ \underline{No} es un sev
+    \[
+    \underbrace{(x^2+3)}_{\text{grado }2}+\underbrace{(-x^2)}_{\text{grado }2}=\underbrace{3}_{\text{grado }0}
+    \]
+    \item[--] El conjunto de los polinomios de grado $\leq n$ es un sev
+    \[
+    \R_n[x]\subsev\R[x]
+    \]
+    \begin{align*}
+    \R_1[x]&=\{ax+b:a,b\in\R\}\\
+    \R_2[x]&=\{ax^2+bx+c:a,b,c\in\R\}
+    \end{align*}
+  \end{itemize}
+\end{itemize}
+
+\subsection{Operaciones con los subespacios vectoriales}
+
+\underline{Intersección}: Si $S_1,S_2\subsev V$, entonces $S_1\cap S_2\subsev V$
+
+\underline{Unión}: Si $S_1,S_2\subsev V$, en general, $S_1\cup S_2$ \underline{No es un sev}
+
+\underline{Suma}: Si $S_1,S_2\subsev V$, entonces
+\[
+S_1+S_2=\{u_1+u_2:u_1\in S_1,\ u_2\in S_2\}\subsev V
+\]
+
+\begin{observacion}
+\[
+S_1\cup S_2\underset{\substack{\text{no}\\\text{sev}}}{\subset}S_1+S_2\subsev V
+\]
+\end{observacion}
+
+\subsection{Combinaciones lineales}
+
+\begin{definicion}
+Sean $u_1,\dots,u_n\in V$.
+
+Se dice que un vector $u\in V$ es \underline{combinación lineal} de $u_1,\dots,u_n$ cuando existen $\alpha_1,\dots,\alpha_n\in\K$ tales que
+\[
+u=\alpha_1\cdot u_1+\dots+\alpha_n\cdot u_n
+\]
+\end{definicion}
+
+\subsubsection*{Ejemplos}
+
+\begin{itemize}
+  \item En $V=\R[x]$, el polinomio
+  \[
+  p(x)=5x^4+x^2+3x-4
+  \]
+  es combinación lineal de los monomios
+  \[
+  x^4,\ x^2,\ x\ \text{y}\ 1.
+  \]
+  \item En $V=C^0(\R,\R)$, la función constante $f(x)=3$ es combinación lineal de las funciones $\cos^2$ y $\sen^2$
+
+  Pues $f=3\cdot\cos^2+3\cdot\sen^2$
+  \item La misma constante $f(x)=3$ es combinación lineal de los polinomios $x^2-1$ y $2x^2+2$
+  \[
+  2(x^2-1)-1(2x^2+2)=-4
+  \]
+  Luego: $-\frac32(x^2-1)+\frac34(2x^2+2)=3$
+\end{itemize}
+
+\begin{ejemplo}
+La función constante $f(x)=1$
+
+¿Es combinación lineal de los polinomios $x^2-1$ y $x+1$?
+
+Se trata de determinar si existen $\alpha,\beta\in\R$ tales que
+\[
+1=\alpha(x^2-1)+\beta(x+1)
+\]
+\begin{align*}
+&\iff\alpha x^2+\beta x+(-\alpha+\beta-1)=0\\
+&\iff\begin{cases}
+\alpha=0\\
+\beta=0\\
+-\alpha+\beta-1=0
+\end{cases}
+\qquad\text{incompatible}
+\end{align*}
+Por lo tanto: $1$ no es combinación lineal de $x^2-1$ y $x+1$.
+\end{ejemplo}
+
+\begin{observacion}
+En un sev $S\subset V$ cualquier combinación lineal de vectores de $S$ también es vector de $S$:
+
+Si $u_1,\dots,u_n\in S$, entonces $\alpha_1\cdot u_1+\dots+\alpha_nu_n\in S$
+\[
+(\forall\alpha_1,\dots,\alpha_n\in\K)
+\]
+\end{observacion}
+
+\subsection{Subespacio generado}
+
+\begin{definicion}
+Sea $V$ un espacio vectorial sobre un cuerpo $\K$ y $A\subset V$ subconjunto cualquiera
+
+El subespacio generado por $A$, escrito $[A]$, es el conjunto de todas las combinaciones lineales de vectores en $A$:
+\[
+[A]=\left\{\alpha_1\cdot u_1+\dots+\alpha_n\cdot u_n:\
+\begin{array}{l}
+n\geq0,\\
+u_1,\dots,u_n\in A\\
+\alpha_1,\dots,\alpha_n\in\K
+\end{array}
+\right\}
+\]
+\end{definicion}
+
+% =====================================================================
+\clase{20}{}{Generadores e independencia lineal}
+
+\subsection{Subespacio generado}
+
+\subsubsection*{Ejemplos de subespacio generado}
+
+\begin{align*}
+[\emptyset]&=\{\vec0\}\\
+[\{u\}]&=\{\alpha\cdot u:\alpha\in\K\}\\
+[\{u,v\}]&=\{\alpha\cdot u+\beta\cdot v:\alpha,\beta\in\K\}
+\end{align*}
+
+\begin{observacion}
+¡Siempre se consideran combinaciones lineales finitas!
+\end{observacion}
+
+\begin{ejemplo}
+Sea $V=\R^\R=\{\text{funciones }f:\R\to\R\}$
+
+Sea $A=\{(x\mapsto x^n):n\in\N\}$
+\[
+[A]=\R[x]\quad\text{(espacio de polinomios)}
+\]
+\end{ejemplo}
+
+\begin{observacion}
+Por construcción, $[A]$ es el mínimo sev de $V$ que contiene $A$ como subconjunto. Es decir:
+\[
+\left.\begin{array}{l}
+\text{Para todo } A\subset V\\
+\text{Para todo } S\subsev V
+\end{array}\right\}
+\quad\text{tenemos que}\quad A\subset S\iff[A]\subsev S
+\]
+\end{observacion}
+
+\subsection{Generador de un espacio}
+
+\begin{definicion}
+Se dice que $A\subset V$ es un \underline{generador} de $V$ cuando $V=[A]$.
+
+Si $S\subsev V$ se dice que $A$ es un generador de $S$ cuando $[A]=S$ \hfill (esto implica $A\subset S$)
+\end{definicion}
+
+\begin{observacion}
+Si $G\subset V$ es generador, entonces $G'$ es generador para todo $G'\subset V$ tal que $G\subset G'$
+\end{observacion}
+
+\begin{ejemplo}\leavevmode
+\begin{itemize}
+  \item Generador de $\M_{2\times2}$
+  \[
+  \left\{\begin{pmatrix}1&0\\0&0\end{pmatrix},\begin{pmatrix}0&1\\0&0\end{pmatrix},\begin{pmatrix}0&0\\1&0\end{pmatrix},\begin{pmatrix}0&0\\0&1\end{pmatrix}\right\}\text{ es generador, pues}
+  \]
+  \[
+  \begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}
+  =\alpha\begin{pmatrix}1&0\\0&0\end{pmatrix}+\beta\begin{pmatrix}0&1\\0&0\end{pmatrix}+\gamma\begin{pmatrix}0&0\\1&0\end{pmatrix}+\delta\begin{pmatrix}0&0\\0&1\end{pmatrix}
+  \]
+  \[
+  \left\{\begin{pmatrix}1&0\\0&1\end{pmatrix},\begin{pmatrix}0&1\\1&0\end{pmatrix},\begin{pmatrix}1&0\\1&0\end{pmatrix},\begin{pmatrix}1&1\\0&0\end{pmatrix}\right\}\text{ es otro generador.}
+  \]
+  \item Generador del subespacio de las matrices simétricas de tamaño $2\times2$?
+  \[
+  G=\left\{\begin{pmatrix}1&0\\0&0\end{pmatrix},\begin{pmatrix}0&1\\1&0\end{pmatrix},\begin{pmatrix}0&0\\0&1\end{pmatrix}\right\}
+  \]
+  Generador del espacio de las matrices antisimétricas de tamaño $2\times2$
+  \[
+  G=\left\{\begin{pmatrix}0&1\\-1&0\end{pmatrix}\right\}
+  \]
+  Matrices simétricas y antisimétricas de tamaño $3\times3$
+  \begin{multline*}
+  G=\left\{\begin{pmatrix}1&0&0\\0&0&0\\0&0&0\end{pmatrix},\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix},\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix},\right.\\
+  \left.\begin{pmatrix}0&0&0\\0&1&0\\0&0&0\end{pmatrix},\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix},\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}\right\}
+  \end{multline*}
+  \[
+  G'=\left\{\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix},\begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix},\begin{pmatrix}0&0&0\\0&0&1\\0&-1&0\end{pmatrix}\right\}
+  \]
+\end{itemize}
+\end{ejemplo}
+
+\begin{proposicion}
+Sea $A\subset V$ (subconjunto de $V$).
+
+Si un vector $v\in A$ es combinación lineal de los restantes vectores de $A$, entonces $[A\setminus\{v\}]=[A]$
+\end{proposicion}
+
+\begin{demo}
+$[A\setminus\{v\}]\subset[A]$: obvio, pues $A\setminus\{v\}\subset A$.
+
+Demostremos que $[A]\subset[A\setminus\{v\}]$.
+
+Sea $u\in[A]$. Existen $v_1,\dots,v_n\in A$ y coeficientes $\alpha_1,\dots,\alpha_n\in\K$ tales que $u=\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n$
+
+Dos casos posibles:
+\begin{enumerate}[label=\textcircled{\arabic*}]
+  \item $v$ no aparece en $\{v_1,\dots,v_n\}$ es decir $v\neq v_i$ \quad $(1\leq i\leq n)$
+
+  Tenemos que $v_1,\dots,v_n\in A\setminus\{v\}$
+
+  Luego $u=\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n\in[A\setminus\{v\}]$
+  \item $v=v_i$ para algún $i\in[1..n]$. Sin pérdida de generalidad, se puede suponer que $v=v_n$.
+
+  Sabemos que $v=\beta_1\cdot w_1+\dots+\beta_p\cdot w_p$,
+  \[
+  \begin{array}{l}
+  \text{donde } w_1,\dots,w_p\in A\setminus\{v\}\\
+  \beta_1,\dots,\beta_p\in\K
+  \end{array}
+  \]
+  Entonces:
+  \begin{align*}
+  u&=\alpha_1\cdot v_1+\dots+\alpha_{n-1}\cdot v_{n-1}+\alpha_n\cdot\underset{\substack{\parallel\\v}}{v_n}\\
+  &=\alpha_1\cdot v_1+\dots+\alpha_{n-1}\cdot v_{n-1}+\alpha_n\cdot(\beta_1\cdot w_1+\dots+\beta_p\cdot w_p)\\
+  &=\underbrace{\alpha_1\cdot v_1+\dots+\alpha_{n-1}\cdot v_{n-1}+(\alpha_n\cdot\beta_1)\cdot w_1+\dots+(\alpha_n\cdot\beta_p)\cdot w_p}_{v\text{ no aparece más}}\\
+  &\in[A\setminus\{v\}]
+  \end{align*}
+\end{enumerate}
+\end{demo}
+
+\subsection{Independencia lineal}
+
+\begin{definicion}[Familias L.D.\ y L.I.]
+En un espacio vectorial $V$, se dice que una familia $u_1,\dots,u_n\in V$ es:
+\begin{itemize}
+  \item Linealmente dependiente (L.D) si existen escalares $\alpha_1,\dots,\alpha_n\in\K$ no todos nulos tales que $\alpha_1\cdot u_1+\dots+\alpha_n\cdot u_n=\vec0$
+  \item Linealmente independiente (LI) si para todos $\alpha_1,\dots,\alpha_n\in\K$
+  \[
+  \alpha_1\cdot u_1+\dots+\alpha_n\cdot u_n=\vec0\Rightarrow\alpha_1=\alpha_2=\dots=\alpha_n=0
+  \]
+\end{itemize}
+\end{definicion}
+
+\begin{observacion}
+Sean $u_1,\dots,u_n\in V$
+\begin{enumerate}[label=(\arabic*)]
+  \item Si algún $u_i=\vec0$, entonces $\{u_1,\dots,u_n\}$ es LD
+  \item En general $\{u\}$ es L.I., salvo cuando $u=\vec0$
+\end{enumerate}
+\end{observacion}
+
+\begin{proposicion}
+Una familia finita $\{v_1,\dots,v_n\}\in V$ es L.D si y sólo si algún vector $v_i$ $(1\leq i\leq n)$ es combinación lineal de los restantes vectores $v_j$, (con $j\neq i$)
+\end{proposicion}
+
+\begin{demo}
+($\Rightarrow$) Supongamos que $\{v_1,\dots,v_n\}$ es LD, es decir: que existe $\alpha_1,\dots,\alpha_n\in\K$ \underline{no todos nulos} tales que $\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n=\vec0$. Sea $i$ un índice (entre $1$ y $n$) tal que $\alpha_i\neq0$. Tenemos que:
+\[
+\alpha_i\cdot v_i+\sum_{\substack{j=1\\j\neq i}}^{n}\alpha_j\cdot v_j=\vec0
+\]
+\[
+\alpha_i\cdot v_i=-\sum_{\substack{j=1\\j\neq i}}^{n}\alpha_j\cdot v_j\Rightarrow v_i=-\sum_{\substack{j=1\\j\neq i}}^{n}\frac{\alpha_j}{\alpha_i}\cdot v_j
+\]
+
+($\Leftarrow$) Supongamos que
+\[
+v_i=\sum_{\substack{j=1\\j\neq i}}^{n}\beta_j\cdot v_j
+\]
+Entonces tenemos que
+\[
+\sum_{\substack{j=1\\j\neq i}}^{n}\beta_j\cdot v_j-v_i=\vec0
+\]
+Escribiendo $\beta_i:=-1$ obtenemos
+\[
+\sum_{j=1}^{n}\beta_j\cdot v_j=\vec0\qquad\text{Luego }\{v_1,\dots,v_n\}\text{ es L.D}
+\]
+\end{demo}
+
+% =====================================================================
+\clase{21}{}{Bases y dimensión}
+
+\subsection{Base de un espacio}
+
+\begin{definicion}
+Un conjunto $B=\{v_1,\dots,v_n\}\subset V$ es una base de $V$ cuando es a la vez libre y generador de $V$.
+\end{definicion}
+
+\begin{ejemplo}
+Base canónica de $\K^n$ \quad $(n\geq1)$
+\[
+B=\{(1,0,\dots,0),(0,1,0,\dots,0),\dots,(0,\dots,0,1)\}
+\]
+$B$ es una base de $\K^n$: \underline{base canónica}
+\end{ejemplo}
+
+\begin{ejemplo}
+En $\R^3$
+\begin{itemize}
+  \item todas las bases de una recta vectorial $R$ son de la forma:
+
+  $B=\{u\}$ donde $u$ es cualquier vector director de $R$.
+  \item todas las bases de un plano vectorial $P$ son de la forma $B=\{u,v\}$ donde $u,v$ son vectores directores no colineales de $P$.
+\end{itemize}
+\end{ejemplo}
+
+\begin{ejemplo}
+En el espacio $V=\M_{3\times3}(\K)$
+\begin{itemize}
+  \item El subespacio $S_1$ de las matrices simétricas tiene base:
+  \begin{multline*}
+  B_1=\left\{\begin{pmatrix}1&0&0\\0&0&0\\0&0&0\end{pmatrix},\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix},\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix},\right.
+  \left.\begin{pmatrix}0&0&0\\0&1&0\\0&0&0\end{pmatrix},\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix},\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}\right\}
+  \end{multline*}
+  es una base de $S_1$
+  \item El subespacio $S_2\subsev V$ de las matrices antisimétricas tiene base:
+  \[
+  B_2=\left\{\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix},\begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix},\begin{pmatrix}0&0&0\\0&0&1\\0&-1&0\end{pmatrix}\right\}
+  \]
+\end{itemize}
+\end{ejemplo}
+
+\begin{teorema}
+Un conjunto $\{v_1,\dots,v_n\}\subset V$ es una base si y sólo si todo vector de $V$ se escribe \underline{en forma única} como C.L.\ de los vectores $v_1,\dots,v_n$
+\end{teorema}
+
+\begin{demo}
+($\Rightarrow$) Supongamos que $v_1,\dots,v_n$ sea una base.
+
+Como $v_1,\dots,v_n$ también es generador, para todo vector $u\in V$, existen $\alpha_1,\dots,\alpha_n\in\K$ tales que $u=\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n$
+
+\underline{Unicidad}: Supongamos que haya otra descomposición:
+\[
+u=\beta_1\cdot v_1+\dots+\beta_n\cdot v_n
+\]
+Entonces: $\vec0=u-u=(\alpha_1-\beta_1)\cdot v_1+\dots+(\alpha_n-\beta_n)\cdot v_n$
+
+Como $v_1,\dots,v_n$ es libre, tenemos que
+\[
+\alpha_1-\beta_1=\alpha_2-\beta_2=\dots=\alpha_n-\beta_n=0
+\]
+Luego: $\alpha_1=\beta_1$, $\alpha_2=\beta_2$, \dots, $\alpha_n=\beta_n$
+
+($\Leftarrow$) Supongamos que todo vector $u\in V$ se escribe en forma única como combinación lineal de los vectores $v_1,\dots,v_n$.
+
+Esto implica que $\{v_1,\dots,v_n\}$ es un generador de $V$. Queremos mostrar que $\{v_1,\dots,v_n\}$ es libre.
+
+Supongamos que $\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n=\vec0$
+
+Se observa que: $0\cdot v_1+\dots+0\cdot v_n=\vec0$
+
+Por unicidad de la descomposición (hipótesis) tenemos que $\alpha_1=0,\dots,\alpha_n=0$.
+
+Luego: $\{v_1,\dots,v_n\}$ es libre.
+\end{demo}
+
+\subsection{Dimensión}
+
+Objetivo: demostrar el teorema:
+
+\begin{teorema}
+Si un espacio vectorial $V$ tiene una base con $n$ elementos, entonces todas las bases de $V$ tienen $n$ elementos.
+\end{teorema}
+
+Para ello, vamos a demostrar el siguiente teorema:
+
+\begin{teorema}
+Si $V$ es un espacio vectorial, $L\subset V$ un conjunto libre finito, y $G\subset V$ un conjunto generador finito entonces: $\#L\leq\#G$
+\end{teorema}
+
+\begin{lema}
+Supongamos que
+\begin{itemize}
+  \item $L=\{v_1,\dots,v_p\}\subset V$ es un conjunto libre
+  \item $G\subset V$ es un conjunto generador (finito) tal que
+  \[
+  \{v_1,\dots,v_k\}\subset G\quad\text{para algún } k \text{ tal que } 0\leq k<p
+  \]
+\end{itemize}
+Entonces, existe otro generador $G'$ tal que $\#G'=\#G$ y
+\[
+\{v_1,\dots,v_k,\underline{v_{k+1}}\}\subset G'
+\]
+\end{lema}
+
+\begin{demo}
+Escribamos:
+\begin{itemize}
+  \item $L=\{v_1,\dots,v_p\}$
+  \item $G=\{v_1,\dots,v_k,w_1,\dots,w_r\}$ \quad para algún $k$ tal que $0\leq k<p$
+\end{itemize}
+Como $G=\{v_1,\dots,v_k,w_1,\dots,w_r\}$ es generador existen $\alpha_1,\dots,\alpha_k,\beta_1,\dots,\beta_r\in\K$ tales que
+\[
+v_{k+1}=\alpha_1\cdot v_1+\dots+\alpha_kv_k+\beta_1\cdot w_1+\dots+\beta_r\cdot w_r
+\]
+Queremos demostrar que $\beta_i\neq0$ para algún $i\in[1..r]$
+
+En efecto, si todos los $\beta_i$ fueran nulos tendríamos que
+\[
+v_{k+1}=\alpha_1\cdot v_1+\dots+\alpha_k\cdot v_k;\quad\text{imposible pues }\{v_1,\dots,v_k,v_{k+1}\}\text{ es L.I.}
+\]
+Ahora, sabemos que $\beta_i\neq0$ para algún $i\in[1..r]$
+
+Reordenando $w_1,\dots,w_r$, se puede suponer que $\beta_1\neq0$
+
+tenemos que:
+\begin{align*}
+\beta_1\cdot w_1={}&v_{k+1}-\alpha_1\cdot v_1-\dots-\alpha_k\cdot v_k\\
+&-\beta_2\cdot w_2-\dots-\beta_r\cdot w_r
+\end{align*}
+\begin{align*}
+w_1={}&\frac{1}{\beta_1}\cdot v_{k+1}-\frac{\alpha_1}{\beta_1}\cdot v_1-\dots-\frac{\alpha_k}{\beta_1}\cdot v_k\\
+&-\frac{\beta_2}{\beta_1}\cdot w_2-\dots-\frac{\beta_r}{\beta_1}\cdot w_r
+\end{align*}
+Luego $w_1\in[v_1,\dots,v_k,v_{k+1},w_2,\dots,w_r]$
+
+tenemos que $[G]=[v_1,\dots,v_k,w_1,\dots,w_r]=V$
+
+Luego: $[v_1,\dots,v_k,v_{k+1},w_1,w_2,\dots,w_r]=V$
+
+Luego: $\bigl[\underbrace{v_1,\dots,v_k,v_{k+1},w_2,\dots,w_r}_{\text{Sea }G'=}\bigr]=V$
+
+Tenemos: $\#G'=\#G$
+
+y $\{v_1,\dots,v_k,v_{k+1}\}\subset G'$
+\end{demo}
+
+% =====================================================================
+\clase{22}{}{Dimensión y base incompleta}
+
+\subsection{Dimensión}
+
+\begin{teorema}
+Si $L\subset V$ es un conjunto libre y $G\subset V$ un conjunto generador, (finitos) entonces $\#L\leq\#G$
+\end{teorema}
+
+\begin{demo}
+Sean $L=\{v_1,\dots,v_p\}\subset V$ libre y $G\subset V$ un generador (finitos)
+
+Escribamos $G_0=G$
+
+Sabemos que $\{\}\subset G_0$ \quad (caso $k=0$)
+
+Por el lema, existe $G_1\subset V$ generador tal que:
+\[
+\#G_1=\#G_0\quad\text{y}\quad\{v_1\}\subset G_1.\quad(\text{caso }k=1)
+\]
+Por el lema, existe $G_2\subset V$ generador tal que:
+\[
+\#G_2=\#G_1\quad\text{y}\quad\{v_1,v_2\}\subset G_2
+\]
+Por el lema, existe $G_p\subset V$ generador tal que
+\[
+\#G_p=\#G_{p-1}\quad\text{y}\quad\underbrace{\{v_1,\dots,v_p\}}_{L}\subset G_p
+\]
+Luego: $\#L=p\leq\#G_p=\#G_{p-1}=\dots=\#G_2=\#G_1=\#G_0=\#G$
+\end{demo}
+
+\begin{teorema}[Dimensión finita]
+Si $V$ tiene una base con $n$ elementos, entonces todas las bases de $V$ tienen $n$ elementos.
+\end{teorema}
+
+\begin{demo}
+Sean $B_1,B_2\subset V$ dos bases de $V$.
+\begin{align*}
+\#B_1\leq\#B_2&\quad\text{pues }B_1\text{ es libre y }B_2\text{ generador}\\
+\#B_2\leq\#B_1&\quad\text{pues }B_2\text{ es libre y }B_1\text{ generador}
+\end{align*}
+Luego: $\#B_1=\#B_2$
+\end{demo}
+
+\begin{notacion}
+$\dim(V)=n$ \quad cuando $V$ tiene
+$\left\{\begin{array}{l}\text{una base}\\\text{todas sus bases}\end{array}\right\}$ con $n$ elementos
+\end{notacion}
+
+\begin{observacion}
+$\dim\{\vec0\}=0$ \quad (por convención)
+\end{observacion}
+
+\begin{ejemplo}\leavevmode
+\begin{itemize}
+  \item $\dim(\K^n)=n$ \qquad\qquad $\bullet$ $\dim(\M_{m\times n})=m\cdot n$
+  \item $\dim(\R_{\leq n}[x])=n+1$
+  \item $\dim(\R[x])\ ?=\infty$ \quad ($=V$ no tiene base finita)
+  \[
+  \left.\begin{aligned}
+  L_1&=\{1\}\\
+  L_2&=\{1,x\}\\
+  &\ \vdots\\
+  L_n&=\{1,x,\dots,x^{n-1}\}
+  \end{aligned}\right\}
+  \quad
+  \begin{array}{l}
+  \text{Conjuntos libres de tamaños}\\
+  \text{arbitrariamente grandes:}\\[4pt]
+  \Rightarrow\text{no hay base finita.}
+  \end{array}
+  \]
+\end{itemize}
+\end{ejemplo}
+
+\begin{teorema}
+Si $V$ es un espacio de dimensión finita, entonces todo sev $S\subset V$ es de dim.\ finita, y
+\[
+\dim(S)\leq\dim(V)
+\]
+\end{teorema}
+
+\begin{lema}
+Sea $L\subset V$ un conjunto libre. Para todo vector $v\in V$, si $v\notin[L]$, entonces $L\cup\{v\}$ es libre
+\end{lema}
+
+\begin{demo}
+Sean $L=\{v_1,\dots,v_p\}$ libre y $v\notin[L]$.
+
+Sean coeficientes $\alpha_1,\dots,\alpha_p,\alpha\in\K$ tales que:
+\[
+\alpha_1\cdot v_1+\dots+\alpha_p\cdot v_p+\alpha\cdot v=\vec0
+\]
+Si $\alpha$ no fuera nulo, tendríamos que
+\[
+v=-\frac{\alpha_1}{\alpha}\cdot v_1-\dots-\frac{\alpha_p}{\alpha}\cdot v_p\in[L]:\ \text{Contradicción}
+\]
+Por lo tanto: $\alpha=0$. Luego
+\[
+\alpha_1\cdot v_1+\dots+\alpha_p\cdot v_p=\vec0
+\]
+Por lo tanto: $\alpha_1=\dots=\alpha_p=0$, pues $L$ es libre.
+
+En conclusión $L\cup\{v\}={}$$\{v_1,\dots,v_p,v\}$ es libre
+\end{demo}
+
+\begin{teorema}
+Si $S\subsev V$, entonces $\dim(S)\leq\dim(V)$
+\end{teorema}
+
+\begin{demo}
+Como $V$ tiene dimensión finita, todo conjunto libre de $S$ (que también es un subconjunto libre de $V$) tiene un cardinal $\leq\dim(V)$ \quad (Sea $n=\dim(V)$).
+
+Sean:
+\begin{itemize}
+  \item $p=\max\{\#L:L\subset S\text{ libre}\}\leq n$
+  \item $L_p\subset S$ un conjunto libre con $p$ elementos.
+
+  «Conjunto libre máximo en $S$»
+\end{itemize}
+Nos queda demostrar que $L_p$ es un generador de $S$ es decir: que $[L_p]=S$
+
+Por el absurdo, supongamos que $[L_p]\subsetneq S$
+
+Entonces, existe $v\in S$ tal que $v\notin[L_p]$
+
+Por el lema anterior: el conjunto $L_{p+1}:=L_p\cup\{v\}$ es libre.
+
+Contradicción pues: $L_{p+1}\subset S$ libre
+
+\qquad pero $\#L_{p+1}=p+1>p$: contradicción
+
+\hfill Absurdo $\Rightarrow\Leftarrow$
+
+Por lo tanto: $[L_p]=S$. Luego: $L_p$ es una base de $S$.
+
+Conclusión: $\dim(S)=p\leq n=\dim(V)$
+\end{demo}
+
+\begin{observacion}
+Si $\dim(V)=n$
+\begin{itemize}
+  \item todo conjunto libre tiene cardinal $\#L\leq n$
+  \item todo conjunto generador tiene cardinal $\#G\geq n$
+\end{itemize}
+\end{observacion}
+
+\subsection{Base incompleta}
+
+\begin{teorema}[Base incompleta]
+En un e.v.\ $V$ de dim.\ finita, sean:
+\begin{itemize}
+  \item $L\subset V$ libre, $G\subset V$ un generador tales que $L\subset G$.
+\end{itemize}
+Entonces existe una base $B$ de $V$ tal que $L\subset B\subset G$
+\end{teorema}
+
+Intuiciones:
+\begin{itemize}
+  \item $L$ es una «base incompleta»
+  \item $G$ es la «reserva de vectores»
+\end{itemize}
+
+Sea $B$ un subconjunto de $G$ tal que $L\subset B$ y $B$ libre, con máximo cardinal
+
+$B$ es una extensión libre máxima de $L$, solo usando vectores de $G$
+
+Por construcción $\#B\leq\dim(V)$.
+
+Por construcción: $B$ es libre, y $L\subset B\subset G$
+
+% =====================================================================
+\clase{23}{}{Coordenadas y suma directa}
+
+\subsection{Base incompleta}
+
+\begin{teorema}[Base incompleta]
+Sean:
+\begin{itemize}
+  \item $V$ un e.v.\ de dim $n$
+  \item $L\subset V$ conjunto libre finito
+  \item $G\subset V$ conjunto generador (de $V$) cualquiera tales que $L\subset G$.
+\end{itemize}
+Entonces existe una base $B$ de $V$ tal que $L\subset B\subset G$
+\end{teorema}
+
+Intuición:
+\begin{align*}
+L&=\text{base incompleta}\\
+G&=\text{reserva de vectores}
+\end{align*}
+
+\begin{demo}
+trivial cuando $n=0$
+
+Ahora, se supone que $n\geq1$.
+
+Sea $p:=\max\{\#L':L'\text{ libre y }L\subset L'\subset G\}\leq n$
+
+tenemos que $\#L\leq p\leq n$
+
+Sea $L'$ libre tal que $L\subset L'\subset G$ y $\#L'=p$.
+
+Queremos mostrar que $L'$ es generador.
+
+Supongamos (por el absurdo que $L'$ no es generador)
+
+$[L']\subsetneq V$. Esto implica que $G\not\subset[L']$
+
+(Si no fuera el caso, tendríamos que $V=[G]=[L']$
+
+Luego, existe $v\in G$, tal que $v\notin[L']$
+
+Consideramos $L'':=L'\cup\{v\}$ \quad ($p+1$ vectores)
+
+tenemos que $L''$ es libre (por lema anterior) y $L\subset L''\subset G$
+
+Contradicción, pues $\#L''=p+1>p$.
+
+Por lo tanto: $[L']=V$. $L'$ es libre y generador; es una base $B:=L'$
+\end{demo}
+
+\begin{corolario}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+  \item todo conjunto libre se puede extender hasta formar una base.
+  \item todo conjunto generador (de $V$) contiene una base
+\end{enumerate}
+\end{corolario}
+
+\begin{demo}
+(1): Tomar $G=V$ y aplicar base incompleta
+
+(2) tomar $L=\emptyset$ y aplicar base incompleta.
+\end{demo}
+
+\begin{corolario}
+Sea $V$ un e.v.\ de dim.\ $n$.
+\begin{enumerate}[label=(\arabic*)]
+  \item Si $A\subset V$ es libre y $\#A\geq n$, entonces $\#A=n$ y $A$ es una base.
+  \item Si $A\subset V$ es generador y $\#A\leq n$, entonces $\#A=n$ y $A$ es una base.
+\end{enumerate}
+En particular, para todo conjunto $A\subset V$ tal que $\#A=n$:
+\[
+A\text{ libre}\iff A\text{ generador}\iff A\text{ base}
+\]
+\end{corolario}
+
+\begin{proposicion}
+Sea $V$ un espacio vectorial de dimensión $n$.
+
+Si un e.v.\ $S\subsev V$ tiene dimensión $n$, entonces $S=V$
+\end{proposicion}
+
+\begin{demo}
+Sea $B$ una base de $S$ ($B$ es libre y $[B]=S$).
+
+Como $\dim(S)=n$, tenemos $\#B=n=\dim(V)$. Como $B$ es libre en $V$, tenemos que $B$ es una base de $V$ por el corolario anterior.
+
+Luego $[B]=S=V$
+\end{demo}
+
+\subsection{Coordenadas}
+
+Sea $V$ un e.v.\ con una base $B=\{v_1,\dots,v_n\}$
+
+Dado un vector $u\in V$, se llaman las coordenadas de $u$ en la base $B$ la única $n$-upla $(\alpha_1,\dots,\alpha_n)\in\K^n$ tal que:
+\[
+u=\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n
+\]
+
+\begin{notacion}
+\[
+(\alpha_1,\dots,\alpha_n)=\coord_B(u)
+\]
+\end{notacion}
+
+Dicho de otro modo:
+\begin{center}
+$\coord_B(u)=(\alpha_1,\dots,\alpha_n)\iff u=\alpha_1v_1+\dots+\alpha_nv_n$
+\end{center}
+
+\begin{ejemplo}
+$V:=\R_{\leq3}[x]$ \quad $(\R_3[x])$
+\[
+B=\{1,x,x^2,x^3\}
+\]
+\[
+\coord_B(3x+2x^2-x^3)=(0,3,2,-1)
+\]
+\end{ejemplo}
+
+\begin{ejemplo}
+$B=\{(1,1,0),(0,1,0),(0,0,1)\}$ base de $\R^3$.
+\begin{enumerate}[label=\arabic*)]
+  \item $\coord_B(1,2,1)=(1,1,1)$
+  \item $\coord_B(2,4,6)=(2,2,6)$
+  \item Hallar $(x,y,z)$ tal que $\coord_B(x,y,z)=(1,3,1)$
+  \[
+  \iff(x,y,z)=1(1,1,0)+3(0,1,0)+1(0,0,1)=(1,4,1)
+  \]
+\end{enumerate}
+\end{ejemplo}
+
+\subsection{Suma de subespacios}
+
+Recordatorio: Dados $S,T\subsev V$, se define el sev $S+T$ por:
+\[
+S+T=\{u+v:u\in S,\ v\in T\}
+\]
+
+Se dice que la suma $S+T$ es \underline{directa} cuando la descomposición es única:
+\[
+(\forall u\in S+T)(\exists!\,v\in S)(\exists!\,w\in T)\quad u=v+w
+\]
+
+\begin{notacion}
+$S\oplus T$
+\end{notacion}
+
+\begin{contraejemplo}
+En $\R^3$:
+\begin{align*}
+S&=\{(x,y,0):x,y\in\R\}\subsev\R^3\\
+T&=\{(0,y,z):y,z\in\R\}\subsev\R^3\\
+S+T&=\R^3
+\end{align*}
+\begin{align*}
+(0,1,0)&=\underset{\in S}{(0,1,0)}+\underset{\in T}{(0,0,0)}\\
+&=\underset{\in S}{(0,0,0)}+\underset{\in T}{(0,1,0)}\\
+&=\underset{\in S}{\left(0,\tfrac12,0\right)}+\underset{\in T}{\left(0,\tfrac12,0\right)}
+\end{align*}
+$S+T$ no es una suma directa.
+\end{contraejemplo}
+
+\begin{proposicion}
+Una suma $S+T$ es directa si y sólo si $S\cap T=\{\vec0\}$
+\end{proposicion}
+
+\begin{demo}
+($\Rightarrow$) Supongamos que $S+T$ es directa ($S\oplus T$). Sea $u\in S\cap T$
+
+tenemos que
+\[
+u=\underset{\in S}{u}+\underset{\in T}{\vec0}=\underset{\in S}{\vec0}+\underset{\in T}{u}
+\]
+Por unicidad de la escritura: tenemos $u=\vec0$
+
+($\Leftarrow$) Supongamos que $S\cap T=\{\vec0\}$
+
+Para demostrar que la suma es directa se supone que algún $u\in V$ tenga 2 descomposiciones
+\[
+u=v_1+w_1=v_2+w_2\qquad\text{con}\quad
+\begin{array}{l}
+v_1,v_2\in S\\
+w_1,w_2\in T
+\end{array}
+\]
+Se observa que
+\[
+\vec0=u-u=\underset{\in S}{(v_1-v_2)}+\underset{\in T}{(w_1-w_2)}
+\]
+\[
+\underbrace{(v_1-v_2)}_{\in T}=-(w_1-w_2)\in T
+\]
+tenemos que $(v_1-v_2)\in S\cap T$
+\[
+\Rightarrow v_1-v_2=\vec0,\qquad v_1=v_2
+\]
+De mismo modo: $w_1=w_2$
+\end{demo}
+
+\begin{proposicion}
+Si la suma $S\oplus T$ es directa
+\[
+\begin{array}{l}
+\text{Si }A\subset S\text{ base de }S\text{ y}\\
+B\subset T\text{ base de }T
+\end{array}
+\]
+Entonces: $A\cup B$ es una base de $S\oplus T$
+\end{proposicion}
+
+\begin{corolario}
+En caso de suma directa $S\oplus T$ tenemos que
+\[
+\dim(S\oplus T)=\dim(S)+\dim(T)
+\]
+\end{corolario}
+
+\begin{observacion}
+En general: $\dim(S+T)\leq\dim(S)+\dim(T)$
+\end{observacion}
+
+% =====================================================================
+\clase{24}{}{Suma directa de matrices}
+
+\subsection{Suma de subespacios}
+
+\begin{ejemplo}
+$V=\M_{n\times n}$ \quad $(n\geq1)$
+\begin{align*}
+S&=\{A\in\M_{n\times n}:A^t=A\}\subsev V\\
+T&=\{A\in\M_{n\times n}:A^t=-A\}\subsev V
+\end{align*}
+Determinar $S+T$. ¿Es directa?
+
+Sea $A\in S\cap T$: \quad $A^t=A$ y $A^t=-A$
+\[
+\Rightarrow A=-A\Rightarrow2A=0\Rightarrow A=0
+\]
+La suma es directa: $S\oplus T$
+\end{ejemplo}
+
+\begin{proposicion}
+$S\oplus T=\M_{n\times n}$.
+\end{proposicion}
+
+En efecto, si $A\in\M_{n\times n}$:
+\[
+A=\frac12\underbrace{(A+A^t)}_{A^+}+\frac12\underbrace{(A-A^t)}_{A^-}
+\]
+Se observa que
+\[
+(A^+)^t=\left(\tfrac12(A+A^t)\right)^t=\tfrac12\left(A^t+A^{tt}\right)=A^+
+\]
+Luego $A^+\in S$ (simétrica)
+\[
+(A^-)^t=\left(\tfrac12(A-A^t)\right)^t=\tfrac12\left(A^t-A^{tt}\right)=-A^-
+\]
+Luego: $A^-\in T$ (Antisimétrica) \quad $\boxed{S\oplus T=\M_{n\times n}}$
+
+% =====================================================================
+\end{document}

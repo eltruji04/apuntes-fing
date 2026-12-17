@@ -24,6 +24,7 @@ apuntes-fing/
 | 01 | Números complejos | [PDF](GAL-1/01-numeros-complejos/numeros-complejos.pdf) |
 | 02 | Sistemas, matrices y determinantes | [PDF](GAL-1/02-sistemas-matrices-determinantes/sistemas-matrices-determinantes.pdf) |
 | 03 | Rectas y planos en el espacio | [PDF](GAL-1/03-rectas-y-planos/rectas-y-planos.pdf) |
+| 04 | Espacios vectoriales | [PDF](GAL-1/04-espacios-vectoriales/espacios-vectoriales.pdf) |
 
 ### [CDIV](CDIV/) — Cálculo Diferencial e Integral en una Variable
 
