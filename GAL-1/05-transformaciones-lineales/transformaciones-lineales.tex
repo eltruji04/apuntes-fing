@@ -1,0 +1,611 @@
+% =====================================================================
+%  transformaciones-lineales.tex — Unidad: Transformaciones lineales
+%  Requiere apuntes.sty (estilo/ en la raíz del repo; ver README).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{apuntes}
+
+% ---------- Macros propias de esta materia (solo si hacen falta) ----------
+\newcommand{\M}{\mathcal{M}}
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\coord}{coord}
+\DeclareMathOperator{\Lin}{Lin}
+\newcommand{\subsev}{\underset{\text{sev}}{\subset}}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ima}{Im}
+\DeclareMathOperator{\Sol}{Sol}
+
+% ---------- Metadatos ----------
+\materia{GAL 1}
+\curso{Teórico}
+\unidad{Transformaciones lineales}
+\periodo{Clases 24 a 27 --- 2026}
+\hypersetup{pdfauthor={Santiago Trujillo}}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{center}
+  {\normalsize Santiago Trujillo\par}
+\end{center}
+\vspace{0.5em}
+\tableofcontents
+
+% =====================================================================
+%  CLASES — cada clase nueva se agrega AL FINAL, sin tocar las anteriores
+% =====================================================================
+
+\clase{24}{}{Transformaciones lineales}
+
+\subsection{Transformaciones lineales}
+
+\begin{definicion}
+Sean $V,W$ dos e.v.\ sobre el mismo cuerpo $\K$.
+
+Una función $T:V\to W$ es una \underline{transformación lineal} cuando
+\begin{enumerate}[label=(\arabic*)]
+  \item $T(u\underset{V}{+}v)=T(u)\underset{W}{+}T(v)$ \qquad $(u,v\in V)$
+  \item $T(\alpha\underset{V}{\cdot}u)=\alpha\underset{W}{\cdot}T(u)$ \qquad $(\alpha\in\K,\ u\in V)$
+\end{enumerate}
+\end{definicion}
+
+\begin{proposicion}
+Si $T:V\to W$ es una t.l., entonces:
+\[
+T(\vec0)=\vec0,\quad\text{y}\quad T(-u)=-T(u)
+\]
+más generalmente:
+\[
+T(\alpha_1\cdot u_1+\dots+\alpha_n\cdot u_n)=\alpha_1\cdot T(u_1)+\dots+\alpha_n\cdot T(u_n)
+\]
+\end{proposicion}
+
+\begin{ejemplo}\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+  \item $T:\R^3\to\R$ definida por
+  \[
+  T(x,y,z)=3x-5y+2z
+  \]
+  \begin{align*}
+  &T\bigl((x,y,z)\underset{\R^3}{+}(x',y',z')\bigr)\\
+  &=T(x+x',y+y',z+z')=3(x+x')-5(y+y')+2(z+z')\\
+  &=\underbrace{(3x-5y+2z)}_{T(x,y,z)}+\underbrace{(3x'-5y'+2z')}_{T(x',y',z')}\qquad\boxed{\text{TL}}
+  \end{align*}
+  Misma cosa para $T(\alpha\cdot u)=\alpha\cdot T(u)$
+  \item $T:\R^3\to\R$ definida por $T(x,y,z)=2xyz$
+  \[
+  \begin{array}{l}
+  T(1,1,1)=2\\
+  T(2,2,2)=16\neq2T(1,1,1)
+  \end{array}
+  \qquad\text{No es una T.L.}
+  \]
+  \item $T:\Der([a,b])\to\R^{[a,b]}$ \quad $\left(\leftarrow\begin{array}{l}\text{todas las funciones}\\f:[a,b]\to\R\end{array}\right)$
+  \[
+  f\mapsto f'\qquad\text{T.L}
+  \]
+  \item $\left.\begin{array}{l}
+  T:C^0([a,b])\to\R\\[2pt]
+  f\mapsto\displaystyle\int_a^bf
+  \end{array}\right\}$ T.L
+  \item $T:C^0([0,2])\to\R$
+  \[
+  f\mapsto f(\sqrt2)
+  \]
+  \begin{align*}
+  (f+g)(\sqrt2)&=f(\sqrt2)+g(\sqrt2)\\
+  (\alpha\cdot f)(\sqrt2)&=\alpha\cdot f(\sqrt2)
+  \end{align*}
+  \item[{(6)}] $(A\mapsto A^t):\M_{n\times n}\to\M_{n\times n}$ es una T.L
+
+  \item[{(7)}] $(A\mapsto\det(A)):\M_{n\times n}\to\R$ no es una T.L pues
+  \[
+  \det(A+B)\neq\det(A)+\det(B)
+  \]
+\end{enumerate}
+\end{ejemplo}
+
+\begin{proposicion}
+Sean:
+\begin{itemize}
+  \item $V,W$ espacios vectoriales sobre $\K$
+  \item $S,T:V\to W$
+\end{itemize}
+$\{v_1,\dots,v_n\}\subset V$ generador (de $V$)
+\[
+S(v_1)=T(v_1)\ \text{y}\ \dots\ \text{y}\ S(v_n)=T(v_n)\iff S=T
+\]
+\end{proposicion}
+
+\begin{demo}
+($\Rightarrow$) Supongamos que $S(v_i)=T(v_i)$ para todo $i\in\{1,\dots,n\}$
+
+Sea $u\in V$ cualquiera. Existen $\alpha_1,\dots,\alpha_n\in\K$ tales que $u=\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n$. Luego:
+\begin{align*}
+S(u)=S(\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n)&=\alpha_1\cdot S(v_1)+\dots+\alpha_n\cdot S(v_n)\\
+&=\alpha_1\cdot T(v_1)+\dots+\alpha_n\cdot T(v_n)\\
+&=T(\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n)\\
+&=T(u)
+\end{align*}
+Por lo tanto $S=T$
+\end{demo}
+
+\begin{proposicion}[Caracterización de una T.L en una base]
+Sean
+\begin{itemize}
+  \item $V,W$ e.v.\ sobre $\K$
+  \item $\{v_1,\dots,v_n\}\subset V$ base de $V$ \quad $(\dim(V)=n)$
+  \item $\{w_1,\dots,w_n\}\subset W$ vectores cualquiera
+\end{itemize}
+Entonces existe una única T.L $T:V\to W$ tal que:
+\[
+T(v_1)=w_1\ \text{y}\ \dots\ \text{y}\ T(v_n)=w_n
+\]
+\end{proposicion}
+
+\begin{demo}
+Unicidad por la prop.\ anterior.
+
+\underline{Existencia}: Sea $B=\{v_1,\dots,v_n\}$ la base fijada $V$.
+
+Sea $v\in V$ cualquiera
+
+Sean $(\alpha_1,\dots,\alpha_n)=\coord_B(v)$
+
+tenemos que $v=\alpha_1v_1+\dots+\alpha_n\cdot v_n$
+
+Se define $T(v)=\alpha_1\cdot w_1+\dots+\alpha_n\cdot w_n$
+\end{demo}
+
+\begin{ejemplo}
+Sea $T:\R^2\to\R^3$ definida por
+\[
+T(1,2)=(3,-1,5)\quad\text{y}\quad T(0,1)=(2,1,-1)
+\]
+Como $\{(1,2),(0,1)\}$ es una base de $\R^2$, la transformación lineal $T$ está bien definida.
+
+Hallar $T(x,y)$
+
+Descomposición de $(x,y)$ en la base $B$
+\begin{align*}
+(x,y)&=\alpha(1,2)+\beta(0,1)\\
+&=(\alpha,2\alpha+\beta)
+\end{align*}
+\[
+\begin{array}{l}
+\alpha=x\\
+2\alpha+\beta=y
+\end{array}
+\qquad\boxed{\alpha=x}\qquad
+\beta=y-2\alpha=y-2x\quad\boxed{\beta=y-2x}
+\]
+\[
+(x,y)=x(1,2)+(y-2x)(0,1)
+\]
+\[
+\begin{aligned}
+T(x,y)&=T\bigl(x(1,2)+(y-2x)(0,1)\bigr)\\
+&=x\,T(1,2)+(y-2x)\,T(0,1)\\
+&=x(3,-1,5)+(y-2x)(2,1,-1)\\
+&=(-x+2y,-3x+y,7x-y)
+\end{aligned}
+\]
+
+\end{ejemplo}
+
+% =====================================================================
+\clase{25}{}{Operaciones y matriz asociada}
+
+\subsection{Operaciones sobre las transformaciones lineales}
+
+\begin{proposicion}[Estructura vectorial]
+Sean $V,W$ e.v
+\begin{enumerate}[label=(\arabic*)]
+  \item Si $S,T:V\to W$ son t.l, entonces la función $S+T:V\to W$ definida por $(S+T)(v)=S(v)+T(v)$ es un t.l.
+  \item Si $T:V\to W$ es un t.l, entonces para todo $\alpha\in\K$ la función $\alpha\cdot T$ definida por $(\alpha\cdot T)(v)=\alpha\cdot\bigl(T(v)\bigr)$ es una T.L.
+  \item La función nula «$0$»$:V\to W$ es una T.L.
+\end{enumerate}
+\end{proposicion}
+
+\begin{observacion}
+El conjunto $\Lin(V,W)$ de las transformaciones lineales de $V$ a $W$ es un espacio vectorial.
+
+De hecho:
+\[
+\Lin(V,W)\subsev W^V\quad\left(\leftarrow\begin{array}{l}\text{espacio de «todas» las}\\\text{funciones de }V\text{ a }W\end{array}\right)
+\]
+\end{observacion}
+
+\begin{proposicion}[Compuesta]
+Dados:
+\begin{itemize}
+  \item $U,V,W$ tres espacios vectoriales
+  \item $S:U\to V$ y $T:V\to W$ transf.\ lineales
+\end{itemize}
+Entonces la función compuesta $T\circ S:U\to W$ es una T.L
+\end{proposicion}
+
+\begin{demo}
+Supongamos que
+$\begin{array}{l}S:U\to V\\T:V\to W\end{array}$
+transformaciones lineales
+
+queremos probar que $T\circ S:U\to W$ es una t.l
+
+Sean $u_1,u_2\in U$
+\begin{align*}
+(T\circ S)(u_1+u_2)&=T\bigl(S(u_1+u_2)\bigr)\\
+&=T\bigl(S(u_1)+S(u_2)\bigr)&&(\text{pues }S\text{ es lineal})\\
+&=\underbrace{T\bigl(S(u_1)\bigr)}_{(T\circ S)(u_1)}+\underbrace{T\bigl(S(u_2)\bigr)}_{(T\circ S)(u_2)}&&(\text{pues }T\text{ es lineal})
+\end{align*}
+\end{demo}
+
+\begin{proposicion}[Inversa]
+Sean $V,W$ espacios vectoriales
+
+Si $T:V\to W$ es una transformación lineal biyectiva, entonces su inversa $T^{-1}:W\to V$ es una transformación lineal.
+\end{proposicion}
+
+\begin{demo}
+Sean $w_1,w_2\in W$ \qquad Como $T$ biyectiva $w=T\bigl(T^{-1}(w)\bigr)$
+\[
+\begin{aligned}
+T^{-1}(w_1+w_2)&=T^{-1}\Bigl(T\bigl(T^{-1}(w_1)\bigr)+T\bigl(T^{-1}(w_2)\bigr)\Bigr)\\
+&=T^{-1}\Bigl(T\bigl(T^{-1}(w_1)+T^{-1}(w_2)\bigr)\Bigr)\\
+&=T^{-1}(w_1)+T^{-1}(w_2)
+\end{aligned}
+\]
+\end{demo}
+
+Terminología: Una transformación lineal biyectiva también se llama un \underline{isomorfismo lineal}.
+
+\begin{ejemplo}
+Sean $\overbrace{v_1,\dots,v_n}^{A}\in V$
+\begin{align*}
+\varphi_A:\K^n&\to V\\
+(\alpha_1,\dots,\alpha_n)&\mapsto\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n
+\end{align*}
+\end{ejemplo}
+
+\begin{observacion}
+\[
+\varphi_A\text{ es:}\quad
+\begin{array}{l}
+\text{inyectiva}\iff A\text{ libre}\\
+\text{sobreyectiva}\iff A\text{ generador}\\
+\text{biyectiva}\iff A\text{ base}
+\end{array}
+\]
+\end{observacion}
+
+\subsection{Matriz asociada}
+
+Ahora se considera la siguiente situación
+\begin{itemize}
+  \item Un e.v.\ $V$ con una base $A=\{v_1,\dots,v_n\}$ \quad $(\dim V=n)$
+  \item Un e.v.\ $W$ con una base $B=\{w_1,\dots,w_m\}$ \quad $(\dim W=m)$
+\end{itemize}
+
+\begin{definicion}
+Sea $T:V\to W$. La matriz asociada a $T$ en las base $A$ y $B$ es la matriz de tamaño $m\times n$, escrita ${}_B(T)_A$ está definida
+\[
+{}_B(T)_A=\left(\begin{array}{c|c|c}
+\coord_B\bigl(T(v_1)\bigr)&\cdots&\coord_B\bigl(T(v_n)\bigr)
+\end{array}\right)
+\]
+\end{definicion}
+
+La $i$-ésima columna de ${}_B(T)_A$ es $\coord_B\bigl(T(v_i)\bigr)$
+
+\begin{ejemplo}
+Hallar la matriz asociada a la t.l.
+\begin{align*}
+T:\R^2&\to\R^3\\
+(x,y)&\mapsto(4x-2y,\ 2x+y,\ x+y)
+\end{align*}
+en las bases canónicas de $\R^2$ y $\R^3$
+\[
+\begin{array}{ll}
+A=\{(1,0),(0,1)\}&T(1,0)=(4,2,1)\\[2pt]
+B=\{(1,0,0),(0,1,0),(0,0,1)\}&T(0,1)=(-2,1,1)
+\end{array}
+\]
+\[
+{}_B(T)_A=\begin{pmatrix}4&-2\\2&1\\1&1\end{pmatrix}
+\]
+\end{ejemplo}
+
+\begin{observacion}
+\[
+\begin{pmatrix}4&-2\\2&1\\1&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}4x-2y\\2x+y\\x+y\end{pmatrix}=T(x,y)
+\]
+\end{observacion}
+
+\begin{ejemplo}
+$T:\R_2[x]\to\R^2$ definida para todo polinomio $p(t)=at^2+bt+c$ por $T(p)=(2a+b,\ a+b+4c)$
+
+Hallar la matriz asociada
+\begin{align*}
+A&=\{t^2,t,1\}\\
+B&=\{(1,1),(1,0)\}
+\end{align*}
+\begin{align*}
+T(t^2)&=(2,1)=1\cdot(1,1)+1(1,0)\\
+T(t)&=(1,1)=1\cdot(1,1)+0\cdot(1,0)\\
+T(1)&=(0,4)=4\cdot(1,1)-4(1,0)
+\end{align*}
+\[
+\begin{array}{l}
+\coord_B\bigl(T(t^2)\bigr)=(1,1)\\
+\coord_B\bigl(T(t)\bigr)=(1,0)\\
+\coord_B\bigl(T(1)\bigr)=(4,-4)
+\end{array}
+\qquad
+{}_B(T)_A=\begin{pmatrix}1&1&4\\1&0&-4\end{pmatrix}
+\]
+\end{ejemplo}
+
+% =====================================================================
+\clase{27}{}{Núcleo, imagen y dimensiones}
+
+\subsection{Núcleo e Imagen}
+
+\begin{definicion}
+Sean
+\begin{itemize}
+  \item $V,W$ espacios vectoriales
+  \item $T:V\to W$
+\end{itemize}
+Se definen
+\begin{itemize}
+  \item El núcleo de $T$ por $\Ker(T)=\{v\in V:T(v)=0_W\}$
+  \item La imagen de $T$ por $\Ima(T)=T(V)=\{T(v):v\in V\}$
+\end{itemize}
+\end{definicion}
+
+\begin{proposicion}
+Para toda transformación lineal $T:V\to W$
+\begin{itemize}
+  \item El núcleo $\Ker(T)\subsev V$ es un sev de $V$
+  \item La imagen $\Ima(T)\subsev W$ es un sev de $W$
+\end{itemize}
+\end{proposicion}
+
+\begin{ejemplo}
+Sea $T:\R^4\to\R^3$ definida por:
+\[
+T(x,y,z,t)=(x-y+z+t,\ x+2z-t,\ x+y+3z-3t)
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item Hallar una base de $\Ker(T)\subsev V$
+  \item Hallar una base de $\Ima(T)\subsev W$
+\end{enumerate}
+
+(1) Determinación del núcleo
+\begin{align*}
+&(x,y,z,t)\in\Ker(T)\\
+\iff{}&T(x,y,z,t)=(0,0,0)\\
+\iff{}&\begin{cases}
+x-y+z+t=0\\
+x+2z-t=0\\
+x+y+3z-3t=0
+\end{cases}
+\end{align*}
+\[
+\begin{pmatrix}1&-1&1&1\\1&0&2&-1\\1&1&3&-3\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&-1&1&1\\0&1&1&-2\\0&0&0&0\end{pmatrix}
+\]
+\begin{align*}
+&(x,y,z,t)\in\Ker(T)\\
+\iff{}&\begin{cases}x+2z-t=0\\y+z-2t=0\end{cases}\\
+\iff{}&\begin{cases}x=-2z+t\\y=-z+2t\end{cases}
+\end{align*}
+\begin{align*}
+\Ker(T)&=\{(-2z+t,-z+2t,z,t):z,t\in\R\}\\
+&=\{z(-2,-1,1,0)+t(1,2,0,1):z,t\in\R\}
+\end{align*}
+Se observa que $\{(-2,-1,1,0),(1,2,0,1)\}$ es un generador de $\Ker(T)$.
+
+También es L.I
+
+$\Rightarrow$ es una base de $\Ker(T)$
+
+(2)
+\begin{align*}
+&(\alpha,\beta,\gamma)\in\Ima(T)\\
+\iff{}&\exists\,x,y,z,t\in\R,\ T(x,y,z,t)=(\alpha,\beta,\gamma)\\
+\iff{}&\begin{cases}
+x-y+z+t=\alpha\\
+x+2z-t=\beta\\
+x+y+3z-3t=\gamma
+\end{cases}\quad\text{es compatible}
+\end{align*}
+\[
+\left(\begin{array}{cccc|c}1&-1&1&1&\alpha\\1&0&2&-1&\beta\\1&1&3&-3&\gamma\end{array}\right)
+\longrightarrow
+\left(\begin{array}{cccc|c}1&-1&1&1&\alpha\\0&1&1&-2&\beta-\alpha\\0&0&0&0&\gamma-2\beta+\alpha\end{array}\right)
+\]
+\begin{align*}
+&(\alpha,\beta,\gamma)\in\Ima(T)\\
+\iff{}&S_{\alpha,\beta,\gamma}\text{ es compatible}\\
+\iff{}&\alpha-2\beta+\gamma=0
+\end{align*}
+$S':\ \alpha-2\beta+\gamma=0$
+\begin{align*}
+\Sol(S')&=\{(2\beta-\gamma,\beta,\gamma):\beta,\gamma\in\R\}\\
+&=\{\beta(2,1,0)+\gamma(-1,0,1)\}
+\end{align*}
+\[
+\Ima(T)=\{\beta(2,1,0)+\gamma(-1,0,1):\beta,\gamma\in\R\}
+\]
+$\Rightarrow\{(2,1,0),(-1,0,1)\}$ es generador de $\Ima(T)$
+
+Pero $\{(2,1,0),(-1,0,1)\}$ es L.I.
+
+Luego: es una base de $\Ima(T)$
+\[
+\underset{\dim=2}{\Ker T}\subset\R^4\qquad\qquad\underset{\dim=2}{\Ima T}\subset\R^3
+\]
+\end{ejemplo}
+
+\begin{ejemplo}
+Sea $T:\R_2[x]\to\R^2$ definida por
+\[
+T(p):=\bigl(p(0),p(1)\bigr)
+\]
+\begin{align*}
+p\in\Ker(T)&\iff\begin{cases}p(0)=0\\p(1)=0\end{cases}\\
+&\iff p\text{ es de la forma }p=\alpha x(x-1)
+\end{align*}
+\[
+\Ker(T)=\{\alpha x(x-1):\alpha\in\R\}=\R\,x(x-1)
+\]
+base: $\{x(x-1)\}$
+\[
+\Ima(T)=\{p(0),p(1):p\in\R_2[x]\}
+\]
+$\forall(\alpha,\beta)\in\R^2$, existe una función $f:\R\to\R$ tal que
+\[
+f(0)=\alpha,\ f(1)=\beta:\qquad f(x)=\alpha+(\beta-\alpha)x
+\]
+Luego: $\Ima(T)=\R^2$
+
+base de $\Ima(T)=\{(1,0),(0,1)\}$
+\end{ejemplo}
+
+\subsection{Teorema de las dimensiones}
+
+Objetivo: Demostrar el siguiente:
+
+\begin{teorema}[Teorema de las dimensiones]
+Sean:
+\begin{itemize}
+  \item $V,W$ espacios vectoriales, con $\dim(V)<\infty$ \quad ($W$ puede ser de dim finita o infinita.)
+  \item $T:V\to W$ transformación lineal cualquiera
+\end{itemize}
+Entonces: Los subespacios $\Ker(T)$ e $\Ima(T)$ son de dim finita
+
+y $\dim(\Ker T)+\dim(\Ima T)=\dim V$
+\end{teorema}
+
+\begin{lema}\label{lema:tl1}
+Sean
+\begin{itemize}
+  \item $V,W$ e.v
+  \item $T:V\to W$
+  \item $\{v_1,\dots,v_n\}$ generador de $V$
+\end{itemize}
+Entonces: $\{T(v_1),\dots,T(v_n)\}$ es generador de $\Ima(T)$
+\end{lema}
+
+\begin{demo}
+Sea $w\in\Ima(T)$. Entonces $w=T(v)$ para algún $v\in V$
+
+Como $\{v_1,\dots,v_n\}$ generador, tenemos que
+\[
+v=\alpha_1\cdot v_1+\dots+\alpha_n\cdot v_n\quad\text{para algunos }\alpha_1,\dots,\alpha_n\in\K
+\]
+\begin{align*}
+\text{Luego}\quad w&=T(\alpha_1v_1+\dots+\alpha_nv_n)\\
+&=\alpha_1T(v_1)+\dots+\alpha_nT(v_n)\\
+&\in[T(v_1),\dots,T(v_n)]
+\end{align*}
+Por lo tanto: $\{T(v_1),\dots,T(v_n)\}$ es generador de $\Ima(T)$
+\end{demo}
+
+\begin{lema}
+Sean
+\begin{itemize}
+  \item $V,W$ e.v
+  \item $\{v_1,\dots,v_n\}\subset V$
+\end{itemize}
+Si $\underset{\subset W}{\{T(v_1),\dots,T(v_n)\}}$ es L.I.\ entonces $\underset{\subset V}{\{v_1,\dots,v_n\}}$ es L.I.
+\end{lema}
+
+\begin{demo}
+Supongamos $\{T(v_1),\dots,T(v_n)\}\subset W$ es L.I
+
+Sean $(\alpha_1,\dots,\alpha_n)\in\K^n$ tales que
+\[
+\alpha_1v_1+\dots+\alpha_nv_n=0
+\]
+\begin{align*}
+\text{Luego}\quad&T(\alpha_1v_1+\dots+\alpha_nv_n)=0\\
+\text{Luego}\quad&\alpha_1T(v_1)+\dots+\alpha_nT(v_n)=0\\
+\text{Entonces}\quad&\alpha_1=\alpha_2=\dots=\alpha_n=0
+\end{align*}
+Por lo tanto: $\{v_1,\dots,v_n\}$ es L.I.
+\end{demo}
+
+\begin{lema}\label{lema:tl3}
+Sean
+\begin{itemize}
+  \item $V,W$ e.v
+  \item $T:V\to W$ una trans.\ lineal
+  \item $\{v_1,\dots,v_k\}$ base de $\Ker(T)$
+  \item $\{v_1,\dots,v_k,v_{k+1},\dots,v_n\}$ base de $V$
+\end{itemize}
+Entonces: $\{T(v_{k+1}),\dots,T(v_n)\}$ base $\Ima(T)$
+\end{lema}
+
+\begin{demo}
+$\{v_1,\dots,v_k,v_{k+1},\dots,v_n\}$ generador de $V$
+
+Por lema~\ref{lema:tl1}: $\{T(v_1),\dots,T(v_k),T(v_{k+1}),\dots,T(v_n)\}$ generador de $\Ima(T)$
+
+Entonces: $\{T(v_{k+1}),\dots,T(v_n)\}$ es generador de $\Ima(T)$
+
+queremos mostrar que $\{T(v_{k+1}),\dots,T(v_n)\}$ es L.I.
+
+Supongamos que existen $\alpha_{k+1},\dots,\alpha_n\in\K$ tales que
+\[
+\alpha_{k+1}\cdot T(v_{k+1})+\dots+\alpha_n\cdot T(v_n)=0
+\]
+Tenemos que $T(\alpha_{k+1}v_{k+1}+\dots+\alpha_n\cdot v_n)=0$
+
+Entonces $\alpha_{k+1}v_{k+1}+\dots+\alpha_nv_n\in\Ker T$
+
+Entonces existen $\beta_1,\dots,\beta_k\in\K$ tales que
+\[
+\alpha_{k+1}\cdot v_{k+1}+\dots+\alpha_n\cdot v_n=\beta_1\cdot v_1+\dots+\beta_k\cdot v_k
+\]
+Luego $\beta_1\cdot v_1+\dots+\beta_k\cdot v_k-\alpha_{k+1}v_{k+1}-\dots-\alpha_n\cdot v_n=0$
+
+$\Rightarrow\beta_i$ y $\alpha_j$ son todos nulos (pues $\{v_1,\dots,v_n\}$ es base de $V$)
+
+Por lo tanto: $\{T(v_{k+1}),\dots,T(v_n)\}$ es L.I.
+
+Luego: es una base.
+\end{demo}
+
+\begin{teorema}[Teorema de las dimensiones]
+\leavevmode
+\begin{itemize}
+  \item Sean $V,W$ e.v, con $V$ de dim finita
+  \item $T:V\to W$ transformación lineal
+\end{itemize}
+Entonces: $\Ker T$ y $\Ima T$ tienen dim finita y $\dim(\Ker T)+\dim(\Ima T)=\dim(V)$
+\end{teorema}
+
+\begin{demo}
+Sea $n=\dim(V)$. Como $\Ker(T)\subsev V$, tiene dim finita
+
+$k:=\dim(\Ker T)\leq n$.
+
+Sea $\{v_1,\dots,v_k\}$ una base de $\Ker(T)$
+
+Por el teorema de la base incompleta, existen vectores $v_{k+1},\dots,v_n\in V$ tales que
+\[
+\{v_1,\dots,v_k,v_{k+1},\dots,v_n\}\text{ es una base de }V
+\]
+Por el lema~\ref{lema:tl3}: $\underbrace{\{T(v_{k+1}),\dots,T(v_n)\}}_{n-k}$ es una base de $\Ima(T)$
+
+Luego $\dim(\Ima(T))=n-k$. Por lo tanto
+\[
+\dim(\Ker T)+\dim(\Ima T)=k+(n-k)=n=\dim V
+\]
+\end{demo}
+
+% =====================================================================
+\end{document}
