@@ -34,6 +34,8 @@ apuntes-fing/
 | 01 | Integrales | [PDF](CDIV/01-integrales/integrales.pdf) |
 | 02 | Límites y continuidad | [PDF](CDIV/02-limites-y-continuidad/limites-y-continuidad.pdf) |
 | 03 | Derivadas | [PDF](CDIV/03-derivadas/derivadas.pdf) |
+| 04 | Teorema Fundamental del Cálculo | [PDF](CDIV/04-teorema-fundamental/teorema-fundamental.pdf) |
+| 05 | Polinomio y Teorema de Taylor | [PDF](CDIV/05-taylor/taylor.pdf) |
 
 ## Compilar
 

@@ -1,0 +1,612 @@
+% =====================================================================
+%  taylor.tex — CDIV — Polinomio y Teorema de Taylor
+%  Requiere apuntes.sty (estilo/ en la raíz del repo; ver README).
+%  Apunte de estudio armado a partir del libro del curso
+%  (IMERL, "Cálculo Diferencial e Integral en una variable", cap. 6).
+%  No es transcripción de clases: las secciones siguen el libro.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{apuntes}
+
+% ---------- Metadatos ----------
+\materia{CDIV}
+\curso{Teórico}
+\unidad{Polinomio y Teorema de Taylor}
+\periodo{Apunte de estudio basado en el libro del curso (cap.~6) --- 2026}
+\hypersetup{pdfauthor={Santiago Trujillo}}
+
+\pgfplotsset{taylor/.style={
+  axis lines=middle, width=7.5cm, height=5.5cm,
+  tick label style={font=\scriptsize}, legend style={font=\scriptsize},
+  enlargelimits=false, clip=true, samples=120, smooth}}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{center}
+  {\normalsize Santiago Trujillo\par}
+\end{center}
+\vspace{0.5em}
+\tableofcontents
+
+% =====================================================================
+\clearpage
+\section{Motivación: mejorar la recta tangente}
+
+Si $f$ es derivable en $a$, la recta tangente es la gráfica de
+\[
+  p(x)=f(a)+f'(a)(x-a).
+\]
+Como $f$ es continua en $a$, $f(x)-p(x)\to0$. Pero pasa algo más fuerte:
+\[
+  \lim_{x\to a}\frac{f(x)-p(x)}{x-a}
+  =\lim_{x\to a}\left(\frac{f(x)-f(a)}{x-a}-f'(a)\right)=0 .
+\]
+Es decir, $f(x)-p(x)$ no solo es chico cerca de $a$: es un
+\textbf{infinitésimo de orden mayor que $x-a$}.
+
+\begin{idea}
+  Funciones como $\sen$, $e^x$ o $\log$ son difíciles de evaluar
+  (¿cuánto vale $\sen 8$? ¿y $e^\pi$?). Los polinomios, en cambio, se evalúan
+  con sumas y productos. La derivada permite aproximar $f$ por una función
+  lineal cerca de $a$; el \textbf{Teorema de Taylor} (Brook Taylor, 1715)
+  permite aproximar por \emph{polinomios de grado $n$}, y mucho mejor.
+  Está en la base de cómo las computadoras calculan estas funciones.
+\end{idea}
+
+% =====================================================================
+\clearpage
+\section{El polinomio de Taylor}
+
+\subsection{Derivadas de orden superior}
+
+\begin{notacion}
+  Si $f$ es $n$ veces derivable, $f^{(k)}$ es su derivada de orden $k$
+  ($k=1,\dots,n$): $f^{(1)}=f'$, $f^{(2)}=f''$, \dots\ Además $f^{(0)}=f$.
+\end{notacion}
+
+Polinomios, $\sen$, $\cos$, $\log$, $\exp$ y todo lo que se obtiene de ellas
+por sumas, productos, cocientes y composiciones se pueden derivar tantas
+veces como se quiera.
+
+\subsection{Construcción}
+
+Supongamos que de $f$ solo conocemos
+$f(0)=5$, $f'(0)=8$, $f''(0)=-3$, $f'''(0)=1$.
+\begin{itemize}
+  \item El único polinomio de grado $0$ con $p_0(0)=5$ es $p_0(x)=5$.
+  \item El único de grado $\leq1$ con $p_1(0)=5$, $p_1'(0)=8$ es $p_1(x)=5+8x$.
+  \item El único de grado $\leq2$ que además cumple $p_2''(0)=-3$ es
+    $p_2(x)=5+8x-\frac32x^2$.
+\end{itemize}
+¿Y en general? Si $p(x)=a_0+a_1x+\dots+a_nx^n$ y $k\leq n$, al derivar $k$
+veces desaparecen los términos de grado $<k$, y para $j>k$
+\[
+  \bigl(a_jx^j\bigr)^{(k)}=a_j\,j(j-1)\cdots(j-k+1)\,x^{j-k}
+\]
+tiene un factor $x$. Luego $p^{(k)}(x)=k!\,a_k+x\,q(x)$ con $q$ polinomio, y
+\[
+  p^{(k)}(0)=k!\,a_k .
+\]
+Para que $p^{(k)}(0)=f^{(k)}(0)$ hay que tomar
+$a_k=\dfrac{f^{(k)}(0)}{k!}$. En el ejemplo:
+$p_3(x)=5+8x-\frac32x^2+\frac16x^3$.
+
+\begin{observacion}[Polinomios en $x-a$]
+  Todo polinomio se puede escribir en potencias de $(x-a)$:
+  $b_0+b_1(x-a)+\dots+b_n(x-a)^n$. Por ejemplo
+  \[
+    -2+3(x-1)+(x-1)^2=-4+x+x^2
+  \]
+  son el mismo polinomio, escrito en $x-1$ y en $x$.
+\end{observacion}
+
+\begin{proposicion}
+  Sea $f\colon I\to\R$ $n$ veces derivable en $a\in I$. Existe un
+  \textbf{único} polinomio $p$ de grado $\leq n$ tal que
+  \[
+    p^{(k)}(a)=f^{(k)}(a)\qquad\text{para } k=0,1,\dots,n .
+  \]
+\end{proposicion}
+
+\textit{Existencia.} El polinomio
+$p(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k$ sirve: es la misma cuenta de
+arriba con $x-a$ en lugar de $x$ \comentario{ejercicio: calcular $p^{(k)}$ y
+evaluar en $a$}.
+
+\begin{lema}
+  Si $q$ es un polinomio de grado $\leq n$ con $q^{(k)}(a)=0$ para todo
+  $k\leq n$, entonces $q=0$.
+\end{lema}
+
+\begin{demo}
+  Por absurdo: si $q\neq0$, sea $k$ su grado, $q(x)=a_0+\dots+a_kx^k$ con
+  $a_k\neq0$. Entonces $q^{(k)}$ es la constante $k!\,a_k$, y
+  $q^{(k)}(a)=0$ obliga a $a_k=0$. Absurdo.
+\end{demo}
+
+\textit{Unicidad.} Si $p$ y $p_0$ cumplen lo pedido, $q=p-p_0$ tiene todas
+sus derivadas hasta orden $n$ nulas en $a$; por el lema $q=0$.
+
+\begin{definicion}[Polinomio de Taylor]
+  Sea $f$ $n$ veces derivable en $a\in I$. El \emph{polinomio de Taylor de
+  orden $n$ de $f$ en $a$} es el único polinomio $P_n(f,a)$ de grado
+  $\leq n$ con las mismas derivadas que $f$ en $a$ hasta orden $n$:
+  \[
+    \boxed{P_n(f,a)(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k
+    =f(a)+f'(a)(x-a)+\frac{f''(a)}{2}(x-a)^2+\dots+\frac{f^{(n)}(a)}{n!}(x-a)^n}
+  \]
+  Cuando $a=0$ se suele llamar \emph{polinomio de Mac Laurin}. Si se
+  sobreentienden $f$ y $a$, escribimos $P_n$.
+\end{definicion}
+
+\begin{ejercicio}[Examen, febrero 2020]
+  Sea $p$ el polinomio de Taylor de orden $2$ en $0$ de
+  $f(x)=\cos(x)\log(x^2+1)$. Calcular $p(2)$.
+\end{ejercicio}
+
+\begin{solucion}
+  $P_2(x)=f(0)+f'(0)x+\frac{f''(0)}2x^2$.
+  \begin{itemize}
+    \item $f(0)=\cos0\cdot\log1=0$.
+    \item $f'(x)=-\sen x\log(x^2+1)+\cos x\dfrac{2x}{x^2+1}$, luego $f'(0)=0$.
+    \item Derivando otra vez, todos los términos se anulan en $0$ salvo
+      $\cos x\Bigl(\dfrac{2x}{x^2+1}\Bigr)'=\cos x\,\dfrac{2(x^2+1)-4x^2}{(x^2+1)^2}$,
+      que en $0$ vale $2$. Luego $f''(0)=2$.
+  \end{itemize}
+  $P_2(x)=x^2$ y $p(2)=4$.
+\end{solucion}
+
+% =====================================================================
+\clearpage
+\section{Ejemplos fundamentales}
+
+\begin{ejemplo}[Polinomios]
+  Si $f$ es un polinomio de grado $n$, entonces $P_n(f,a)=f$ para todo $a$.
+  Para $k<n$, $P_k(f,a)$ se obtiene \emph{escribiendo $f$ en potencias de
+  $x-a$} y borrando los términos de grado $>k$.
+
+  Ojo: con $f(x)=-4+x+x^2=-2+3(x-1)+(x-1)^2$,
+  \[
+    P_1(f,1)(x)=-2+3(x-1)=3x-5,
+  \]
+  que \emph{no} es ``$-4+x$'' (borrar en potencias de $x$ solo sirve en $a=0$).
+\end{ejemplo}
+
+\begin{ejemplo}[$\frac1{1+x}$ en $0$]
+  $f(x)=\dfrac1{1+x}$. Derivando,
+  $f^{(n)}(x)=\dfrac{(-1)^n\,n!}{(1+x)^{n+1}}$ (se prueba por inducción), así
+  que $f^{(n)}(0)=(-1)^nn!$ y
+  \[
+    P_n(x)=1-x+x^2-x^3+\dots+(-1)^nx^n=\sum_{k=0}^n(-1)^kx^k .
+  \]
+\end{ejemplo}
+
+\begin{ejemplo}[$\log(1+x)$ en $0$]
+  $g(x)=\log(1+x)$ cumple $g(0)=0$ y $g'=f$ (la del ejemplo anterior), así
+  que $g^{(k)}(0)=f^{(k-1)}(0)=(-1)^{k-1}(k-1)!$ para $k\geq1$:
+  \[
+    P_n(x)=x-\frac{x^2}2+\frac{x^3}3-\dots+(-1)^{n-1}\frac{x^n}n .
+  \]
+\end{ejemplo}
+
+\begin{ejemplo}[$e^x$ en $0$]
+  $f^{(k)}=f$ para todo $k$, así que $f^{(k)}(0)=1$ y
+  \[
+    P_n(x)=1+x+\frac{x^2}{2!}+\dots+\frac{x^n}{n!}=\sum_{k=0}^n\frac{x^k}{k!} .
+  \]
+\end{ejemplo}
+
+\begin{ejemplo}[$\sen x$ en $0$]
+  Las derivadas son $\sen,\cos,-\sen,-\cos$ y se repiten cada $4$ (por
+  ejemplo $f^{(23)}=f'''=-\cos$, pues $23=20+3$). Luego
+  \[
+    f^{(k)}(0)=\begin{cases}0&k\text{ par}\\(-1)^{\frac{k-1}2}&k\text{ impar}\end{cases}
+  \]
+  Solo hay términos impares, así que $P_{2m}=P_{2m-1}$ y, para $n$ impar,
+  \[
+    P_n(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots+(-1)^{\frac{n-1}2}\frac{x^n}{n!} .
+  \]
+\end{ejemplo}
+
+\begin{ejercicio}[$\cos x$ en $0$]
+  Calcular $P_n(\cos,0)$.
+  \comentario{solo términos pares: $1-\frac{x^2}{2!}+\frac{x^4}{4!}-\dots$}
+\end{ejercicio}
+
+\begin{ejercicio}
+  Probar que $P_n(f+g,a)=P_n(f,a)+P_n(g,a)$.
+\end{ejercicio}
+
+\subsection*{Tabla de desarrollos en $0$}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{>{$}l<{$}@{\qquad}>{$}l<{$}}
+\toprule
+f(x) & P_n(f,0)(x)\\
+\midrule
+e^x & 1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\dots+\dfrac{x^n}{n!}\\
+\sen x & x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\dots\\
+\cos x & 1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\dots\\
+\dfrac1{1+x} & 1-x+x^2-\dots+(-1)^nx^n\\
+\log(1+x) & x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\dots+(-1)^{n-1}\dfrac{x^n}{n}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\clearpage
+\section{El Teorema de Taylor}
+
+¿Para qué todo esto? Esperamos que, cerca de $a$, $P_1$ (la tangente) se
+parezca a $f$, que $P_2$ se le parezca más, $P_3$ aún más, etc.
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[taylor, xmin=-5, xmax=5, ymin=-2, ymax=2,
+      legend pos=outer north east]
+    \addplot[very thick,domain=-5:5] {sin(deg(x))};
+    \addplot[blue,domain=-5:5] {x};
+    \addplot[red,domain=-5:5] {x-x^3/6};
+    \addplot[green!60!black,domain=-5:5] {x-x^3/6+x^5/120};
+    \addplot[orange,domain=-5:5] {x-x^3/6+x^5/120-x^7/5040};
+    \legend{$\sen x$,$P_1$,$P_3$,$P_5$,$P_7$}
+  \end{axis}
+\end{tikzpicture}
+
+{\small Al crecer $n$, $P_n(\sen,0)$ aproxima a $\sen$ en un intervalo cada vez mayor.}
+\end{center}
+
+Para precisar ``se parece'' miramos la diferencia.
+
+\begin{definicion}[Resto]
+  Si $f$ es $n$ veces derivable en $a$, el \emph{resto de Taylor de orden
+  $n$} es
+  \[
+    R_n(f,a)(x)=f(x)-P_n(f,a)(x).
+  \]
+  Es el error que se comete al cambiar $f$ por su polinomio de Taylor.
+\end{definicion}
+
+\begin{observacion}
+  Por construcción, $R_n(f,a)$ y todas sus derivadas hasta orden $n$ valen
+  $0$ en $a$.
+\end{observacion}
+
+\begin{teorema}[Teorema de Taylor]
+  Sea $f\colon I\to\R$ $n$ veces derivable en un entorno de $a\in I$, con
+  $f^{(n)}$ continua en $a$. Entonces
+  \[
+    \boxed{\lim_{x\to a}\frac{R_n(f,a)(x)}{(x-a)^n}=0}
+  \]
+  es decir, el resto es un infinitésimo de orden mayor que $(x-a)^n$.
+\end{teorema}
+
+\begin{demo}
+  Sea $R_n=R_n(f,a)$. Como $f$ es $n$ veces derivable en un entorno de $a$
+  y $P_n$ es un polinomio, $R_n$ también lo es; $R_n,R_n',\dots,R_n^{(n-1)}$
+  son continuas (son derivables), y $R_n^{(n)}=f^{(n)}-P_n^{(n)}$ es continua
+  en $a$ por hipótesis. Junto con la observación:
+  \[
+    \lim_{x\to a}R_n^{(k)}(x)=R_n^{(k)}(a)=0\qquad(k=0,\dots,n).
+  \]
+  El límite $\displaystyle\lim_{x\to a}\frac{R_n(x)}{(x-a)^n}$ es
+  indeterminado $\frac00$. Aplicando l'Hôpital, tras derivar $k<n$ veces
+  queda $\frac{R_n^{(k)}(x)}{n(n-1)\cdots(n-k+1)(x-a)^{n-k}}$, que sigue
+  siendo $\frac00$. Aplicando l'Hôpital $n$ veces:
+  \[
+    \lim_{x\to a}\frac{R_n(x)}{(x-a)^n}=\lim_{x\to a}\frac{R_n^{(n)}(x)}{n!}=0 .
+  \]
+\end{demo}
+
+\begin{observacion}[La aproximación es local]
+  El teorema habla de un \emph{límite}: dice cuánto se parecen $f$ y
+  $P_n(f,a)$ en entornos (quizás muy chicos) de $a$, pero nada sobre un
+  punto $x$ fijo lejos de $a$.
+\end{observacion}
+
+\begin{ejemplo}[Lejos de $a$ puede ser malo]
+  $f(x)=\frac1{1+x}$ en $(-1,+\infty)$, $P_n(x)=\sum_{k=0}^n(-1)^kx^k$ en $0$.
+  \begin{itemize}
+    \item Cerca de $-1$: $P_n(x)\to P_n(-1)=n+1$ pero $f(x)\to+\infty$, así
+      que $R_n(x)\to+\infty$ cuando $x\to-1^+$, por grande que sea $n$.
+    \item En $x=1$: $P_n(1)\in\{0,1\}$ y $f(1)=\frac12$, así que
+      $\abs{R_n(1)}=\frac12$ para todo $n$.
+  \end{itemize}
+\end{ejemplo}
+
+\subsection{Unicidad: el mejor polinomio}
+
+Ningún otro polinomio de grado $\leq n$ aproxima a $f$ tan bien cerca de $a$.
+
+\begin{lema}
+  \begin{enumerate}[label=(\arabic*)]
+    \item Si $P$ es un polinomio de grado $\leq n$ y
+      $\displaystyle\lim_{x\to a}\frac{P(x)}{(x-a)^n}=0$, entonces $P=0$.
+    \item Si $P,Q$ tienen grado $\leq n$ y
+      $\displaystyle\lim_{x\to a}\frac{P(x)-Q(x)}{(x-a)^n}=0$, entonces $P=Q$.
+  \end{enumerate}
+\end{lema}
+
+\begin{demo}
+  (1) Escribimos $P(x)=b_0+b_1(x-a)+\dots+b_n(x-a)^n$. Como el denominador
+  tiende a $0$ y el cociente también, el numerador tiende a $0$: $b_0=0$.
+  Entonces $\frac{P(x)}{(x-a)^n}=\frac{b_1+b_2(x-a)+\dots}{(x-a)^{n-1}}$ y
+  repitiendo, $b_1=0$, \dots, $b_{n-1}=0$. Queda $\frac{P(x)}{(x-a)^n}=b_n$,
+  constante con límite $0$: $b_n=0$.
+
+  (2) Se aplica (1) a $P-Q$.
+\end{demo}
+
+\begin{proposicion}
+  Sea $f$ $n$ veces derivable en un entorno de $a$ con $f^{(n)}$ continua en
+  $a$. Si $Q$ es un polinomio de grado $\leq n$ con
+  \[
+    \lim_{x\to a}\frac{f(x)-Q(x)}{(x-a)^n}=0,
+  \]
+  entonces $Q=P_n(f,a)$.
+\end{proposicion}
+
+\begin{demo}
+  Con $P=P_n(f,a)$:
+  $\dfrac{P(x)-Q(x)}{(x-a)^n}=\dfrac{f(x)-Q(x)}{(x-a)^n}-\dfrac{f(x)-P(x)}{(x-a)^n}$.
+  El primer término tiende a $0$ por hipótesis y el segundo por el Teorema de
+  Taylor. Por el lema, $P=Q$.
+\end{demo}
+
+\begin{idea}
+  Esto da un atajo: si por cualquier camino se consigue un polinomio de grado
+  $\leq n$ que aproxima a $f$ ``a orden $n$'', \emph{ése} es el de Taylor.
+  Por ejemplo, de $\frac1{1+x}$ se obtiene $\frac1{1+x^2}$ sustituyendo
+  $x\mapsto x^2$: $P_{2n}(\tfrac1{1+x^2},0)=1-x^2+x^4-\dots+(-1)^nx^{2n}$.
+\end{idea}
+
+\begin{ejercicio}[Producto]
+  Probar que si $f,g$ tienen derivadas hasta orden $n$ continuas en $a$,
+  entonces $P_n(fg,a)$ se obtiene multiplicando $P_n(f,a)\,P_n(g,a)$ y
+  borrando los términos de grado $>n$ (en potencias de $x-a$).
+
+  Ejemplo: $P_2(e^x,0)=1+x+\frac{x^2}2$, $P_2(\frac1{1+x},0)=1-x+x^2$; su
+  producto es $1+\frac12x^2+\frac12x^3+\frac12x^4$, luego
+  $P_2\bigl(\frac{e^x}{1+x},0\bigr)=1+\frac12x^2$.
+\end{ejercicio}
+
+\begin{ejercicio}[Examen, febrero 2024]
+  Sea $f(x)=\displaystyle\int_1^{x^2}e^{-t^2}\dd t$. ¿Qué polinomio de grado
+  $2$ aproxima mejor a $f$ cerca de $1$?
+\end{ejercicio}
+
+\begin{solucion}
+  Es $P_2(f,1)(x)=f(1)+f'(1)(x-1)+\frac{f''(1)}2(x-1)^2$.
+  \begin{itemize}
+    \item $f(1)=\int_1^1e^{-t^2}\dd t=0$.
+    \item Por TFC y regla de la cadena, $f'(x)=e^{-x^4}\cdot2x$, así que
+      $f'(1)=\frac2e$.
+    \item $f''(x)=e^{-x^4}(2-8x^4)$, así que $f''(1)=-\frac6e$.
+  \end{itemize}
+  \[
+    P_2(f,1)(x)=\frac2e(x-1)-\frac3e(x-1)^2=\frac1e\bigl(-3x^2+8x-5\bigr).
+  \]
+\end{solucion}
+
+% =====================================================================
+\clearpage
+\section{Aplicación al cálculo de límites}
+
+\begin{observacion}
+  Si $f$ cumple las hipótesis del Teorema de Taylor y $P_n=P_n(f,a)$,
+  \[
+    \lim_{x\to a}\frac{f(x)}{(x-a)^n}
+    =\lim_{x\to a}\left(\frac{P_n(x)}{(x-a)^n}+\frac{R_n(x)}{(x-a)^n}\right)
+    =\lim_{x\to a}\frac{P_n(x)}{(x-a)^n},
+  \]
+  porque el término del resto tiende a $0$. O sea: \textbf{en el límite se
+  puede cambiar $f$ por su polinomio de Taylor} del orden adecuado, y el
+  límite de un cociente de polinomios es fácil.
+\end{observacion}
+
+\begin{ejemplo}
+  $\displaystyle\lim_{x\to0}\frac{\sen x-x}{x^3}$. El $P_3$ de $\sen x-x$ en
+  $0$ es $\bigl(x-\frac{x^3}6\bigr)-x=-\frac{x^3}6$. Luego el límite es
+  $-\frac16$.
+\end{ejemplo}
+
+\begin{ejemplo}
+  $\displaystyle\lim_{x\to0}\frac{e^{x^2}-1}{x^2}$. El $P_2$ de
+  $e^{x^2}-1$ es $x^2$ \comentario{sustituir $x\mapsto x^2$ en $1+x+\dots$};
+  el límite es $1$.
+\end{ejemplo}
+
+\begin{ejemplo}
+  $\displaystyle\lim_{x\to0}\frac{e^{x^2}-1}{\log(1+x)-x}$. Partimos en dos
+  límites conocidos:
+  \[
+    \frac{e^{x^2}-1}{\log(1+x)-x}=\frac{e^{x^2}-1}{x^2}\cdot\frac{x^2}{\log(1+x)-x}.
+  \]
+  El $P_2$ de $\log(1+x)-x$ es $-\frac{x^2}2$, así que el segundo factor
+  tiende a $-2$, y el límite es $1\cdot(-2)=-2$.
+\end{ejemplo}
+
+\begin{ejemplo}[En un punto $a\neq0$]
+  $\displaystyle\lim_{x\to1}\frac{\arctan x-\frac\pi4-\frac{x-1}2+\frac{(x-1)^2}4}{(x-1)^3}$.
+
+  Con $\arctan'(x)=\frac1{1+x^2}$, $\arctan''(x)=\frac{-2x}{(1+x^2)^2}$,
+  $\arctan'''(x)=\frac{6x^2-2}{(1+x^2)^3}$, en $x=1$ valen $\frac12$,
+  $-\frac12$, $\frac12$:
+  \[
+    P_3(\arctan,1)(x)=\frac\pi4+\frac{x-1}2-\frac{(x-1)^2}4+\frac{(x-1)^3}{12}.
+  \]
+  El numerador tiene entonces $P_3=\frac{(x-1)^3}{12}$, y el límite es
+  $\frac1{12}$.
+\end{ejemplo}
+
+\begin{ejercicio}[Segundo parcial, 1er sem.\ 2020]
+  Calcular $\displaystyle\lim_{x\to0}\frac{1-\cos(3x)}{x\sen(4x)}$.
+\end{ejercicio}
+
+\begin{solucion}
+  $P_2(\cos,0)=1-\frac{x^2}2$, así que el $P_2$ de $1-\cos(3x)$ es
+  $\frac92x^2$. $P_2(\sen,0)=x$, así que el de $x\sen(4x)$ es $4x^2$. El
+  límite es $\dfrac{9/2}{4}=\dfrac98$.
+\end{solucion}
+
+\begin{ejercicio}[Examen, diciembre 2023]
+  Calcular $\displaystyle\lim_{x\to0^+}\frac{e^x-x-2+\cos x-\frac{x^3}6}{x^4}$.
+\end{ejercicio}
+
+\begin{solucion}
+  Con $P_4(e^x,0)=1+x+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{24}$ y
+  $P_4(\cos,0)=1-\frac{x^2}2+\frac{x^4}{24}$, el $P_4$ del numerador es
+  \[
+    \Bigl(1+x+\tfrac{x^2}2+\tfrac{x^3}6+\tfrac{x^4}{24}\Bigr)-x-2
+    +\Bigl(1-\tfrac{x^2}2+\tfrac{x^4}{24}\Bigr)-\tfrac{x^3}6=\frac{x^4}{12}.
+  \]
+  El límite es $\frac1{12}$.
+\end{solucion}
+
+\begin{observacion}[Cómo elegir el orden]
+  Se toma el menor $n$ tal que el polinomio de Taylor del numerador (o del
+  denominador) no sea idénticamente nulo; normalmente lo indica la potencia
+  de $(x-a)$ del denominador.
+\end{observacion}
+
+% =====================================================================
+\clearpage
+\section{Resto de Lagrange y estimación de errores}
+
+El Teorema de Taylor da un límite: no dice \emph{cuán cerca} de $a$ hay que
+estar para que la aproximación sea buena. Para calcular valores aproximados
+de $f(x)$ con $x\neq a$ necesitamos \textbf{acotar} $R_n(f,a)(x)$.
+
+\begin{teorema}[Forma de Lagrange del resto]
+  Sea $f\colon I\to\R$ $n+1$ veces derivable en $I$ y $a\in I$. Para cada
+  $x\in I$ existe $c_x$ estrictamente entre $a$ y $x$ tal que
+  \[
+    \boxed{R_n(f,a)(x)=\frac{f^{(n+1)}(c_x)}{(n+1)!}(x-a)^{n+1}}
+  \]
+\end{teorema}
+
+\begin{observacion}
+  Con $n=0$ es exactamente el teorema de Lagrange:
+  $f(x)-f(a)=f'(c)(x-a)$. El resto ``se parece'' al término siguiente del
+  polinomio, pero con la derivada evaluada en un punto intermedio
+  desconocido.
+\end{observacion}
+
+\begin{demo}
+  Fijamos $a$, $n$ y $x\neq a$. Definimos el número $R$ por
+  \[
+    f(x)=P_n(f,a)(x)+\frac{R}{(n+1)!}(x-a)^{n+1}.
+  \]
+  Hay que ver que $R=f^{(n+1)}(c)$ para algún $c$ entre $a$ y $x$. En el
+  intervalo de extremos $a$ y $x$ consideramos (\emph{la variable es $y$};
+  $x$ queda fijo)
+  \[
+    F(y)=\sum_{k=0}^n\frac{f^{(k)}(y)}{k!}(x-y)^k+\frac{R}{(n+1)!}(x-y)^{n+1}.
+  \]
+  \begin{itemize}
+    \item $F(x)=f(x)$ (solo sobrevive el término $k=0$).
+    \item $F(a)=P_n(f,a)(x)+\frac{R}{(n+1)!}(x-a)^{n+1}=f(x)$ por cómo
+      elegimos $R$.
+    \item $F$ es derivable (las $f^{(k)}$ con $k\leq n$ lo son).
+  \end{itemize}
+  Por Rolle, existe $c$ entre $a$ y $x$ con $F'(c)=0$. Derivando la suma,
+  por la regla del producto,
+  \[
+    \frac{\dd}{\dd y}\left[\frac{f^{(k)}(y)}{k!}(x-y)^k\right]
+    =\frac{f^{(k+1)}(y)}{k!}(x-y)^k-\frac{f^{(k)}(y)}{(k-1)!}(x-y)^{k-1}
+    \quad(k\geq1),
+  \]
+  y la suma es \emph{telescópica}: se cancela todo salvo el último término
+  positivo. Queda
+  \[
+    F'(y)=\frac{f^{(n+1)}(y)}{n!}(x-y)^n-\frac{R}{n!}(x-y)^n .
+  \]
+  Como $c\neq x$, $F'(c)=0$ da $R=f^{(n+1)}(c)$.
+\end{demo}
+
+\subsection{Cómo se usa}
+
+Si se conoce una cota $\abs{f^{(n+1)}(t)}\leq M$ para $t$ entre $a$ y $x$:
+\[
+  \boxed{\abs{R_n(f,a)(x)}\leq\frac{M}{(n+1)!}\abs{x-a}^{n+1}}
+\]
+
+\begin{ejemplo}[Calcular $\sen 2$ con error $<10^{-3}$]
+  Con $f=\sen$, $a=0$: $f^{(n+1)}$ es $\pm\sen$ o $\pm\cos$, así que
+  $\abs{f^{(n+1)}(c_x)}\leq1$ y
+  \[
+    \abs{R_n(x)}\leq\frac{\abs x^{n+1}}{(n+1)!}.
+  \]
+  Buscamos $n$ con $\frac{2^{n+1}}{(n+1)!}<10^{-3}$. Para $n=8$ da
+  $\frac{512}{362880}\approx1{,}4\cdot10^{-3}$ (no alcanza); para $n=9$,
+  $\frac{1024}{3628800}\approx2{,}8\cdot10^{-4}$. Entonces
+  \[
+    P_9(2)=2-\frac{2^3}{3!}+\frac{2^5}{5!}-\frac{2^7}{7!}+\frac{2^9}{9!}
+    \approx0{,}90935
+  \]
+  aproxima $\sen2$ con error menor que un milésimo.
+\end{ejemplo}
+
+\begin{ejemplo}[Calcular $\sqrt e=e^{1/2}$ con error $<10^{-3}$]
+  Con $f=\exp$, $a=0$: $f^{(n+1)}(c)=e^c$ con $c\in(0,\frac12)$, así que
+  $e^c<e^{1/2}$. Pero no sabemos cuánto vale $e^{1/2}$ (¡es lo que buscamos!).
+  Usamos una cota grosera: $e<4\Rightarrow e^{1/2}<2$. Luego
+  \[
+    R_n\bigl(\tfrac12\bigr)=\frac{e^{c}}{(n+1)!}\Bigl(\frac12\Bigr)^{n+1}
+    <\frac{2}{(n+1)!\,2^{n+1}}=\frac{1}{(n+1)!\,2^n}.
+  \]
+  Con $n=4$: $\frac1{5!\cdot2^4}=\frac1{1920}<10^{-3}$. Entonces
+  \[
+    P_4\bigl(\tfrac12\bigr)=1+\frac12+\frac1{2^2\,2!}+\frac1{2^3\,3!}+\frac1{2^4\,4!}
+    =1{,}6484375
+  \]
+  aproxima $\sqrt e$ con error menor que un milésimo.
+\end{ejemplo}
+
+\begin{ejercicio}
+  Sea $f(x)=\frac1{1+x}$, $P_n$ su polinomio de Taylor en $0$ y
+  $R_n=f-P_n$.
+  \begin{enumerate}[label=(\arabic*)]
+    \item Calcular $R_n(1)$ con la forma de Lagrange.
+      \comentario{$f^{(n+1)}(c)=\frac{(-1)^{n+1}(n+1)!}{(1+c)^{n+2}}$}
+    \item ¿Para $x\in(0,1)$, $P_n(x)$ aproxima a $f(x)$ si $n$ es grande?
+    \item ¿Y para $x\in(-1,0)$?
+  \end{enumerate}
+\end{ejercicio}
+
+\begin{observacion}[Error y cifras decimales]
+  Un error $<10^{-3}$ \emph{no} garantiza tres cifras decimales correctas:
+  $0{,}9999$ y $1{,}0001$ distan menos de $10^{-3}$ y difieren hasta en las
+  unidades. Lo correcto es mirar el intervalo: si $\abs{\alpha-3{,}1413}<10^{-3}$,
+  entonces $\alpha\in(3{,}1403;\,3{,}1423)\subset(3{,}14;\,3{,}15)$, y recién
+  ahí se asegura que $\alpha=3{,}14\ldots$
+\end{observacion}
+
+% =====================================================================
+\clearpage
+\section{Resumen}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{p{0.3\textwidth}p{0.62\textwidth}}
+\toprule
+\textbf{Concepto} & \textbf{Enunciado}\\
+\midrule
+Polinomio de Taylor & $P_n(f,a)(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k$;
+  único de grado $\leq n$ con las mismas derivadas que $f$ en $a$ hasta orden $n$.\\
+Resto & $R_n(f,a)=f-P_n(f,a)$.\\
+Teorema de Taylor & $f^{(n)}$ continua en $a$ $\Rightarrow$
+  $R_n(x)/(x-a)^n\to0$ cuando $x\to a$.\\
+Unicidad & Si $Q$ tiene grado $\leq n$ y $(f-Q)/(x-a)^n\to0$, entonces
+  $Q=P_n(f,a)$.\\
+Límites & Se puede cambiar $f$ por $P_n$ dentro de
+  $\lim f(x)/(x-a)^n$.\\
+Resto de Lagrange & $R_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$, $c$
+  entre $a$ y $x$. Sirve para acotar errores.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

@@ -1,0 +1,802 @@
+% =====================================================================
+%  teorema-fundamental.tex — CDIV — Teorema Fundamental del Cálculo
+%  Requiere apuntes.sty (estilo/ en la raíz del repo; ver README).
+%  Apunte de estudio armado a partir del libro del curso
+%  (IMERL, "Cálculo Diferencial e Integral en una variable", cap. 5).
+%  No es transcripción de clases: las secciones siguen el libro.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{apuntes}
+
+% ---------- Macros propias de esta unidad ----------
+% \evalua{g(x)}{a}{b}: barra de evaluación  g(x) |_a^b
+\newcommand{\evalua}[3]{\left.#1\right|_{#2}^{#3}}
+\DeclareMathOperator{\senh}{senh}
+\DeclareMathOperator{\arcsenh}{arcsenh}
+
+% ---------- Metadatos ----------
+\materia{CDIV}
+\curso{Teórico}
+\unidad{Teorema Fundamental del Cálculo}
+\periodo{Apunte de estudio basado en el libro del curso (cap.~5) --- 2026}
+\hypersetup{pdfauthor={Santiago Trujillo}}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{center}
+  {\normalsize Santiago Trujillo\par}
+\end{center}
+\vspace{0.5em}
+\tableofcontents
+
+% =====================================================================
+\clearpage
+\section{Introducción: derivar e integrar son problemas inversos}
+
+A primera vista la integral y la derivada no tienen nada que ver:
+\begin{itemize}
+  \item la \textbf{integral} es un área, y la idea de aproximarla por áreas de
+    figuras conocidas viene de la antigua Grecia;
+  \item la \textbf{derivada} aparece recién en el siglo XVII, para hallar
+    tangentes y extremos, y como velocidad o tasa de cambio.
+\end{itemize}
+El Teorema Fundamental del Cálculo (TFC) dice que, sin embargo, son
+\emph{operaciones inversas}. Por eso cálculo diferencial e integral se
+estudian juntos.
+
+\begin{definicion}[Primitiva]
+  Sea $f\colon I\to\R$ definida en un intervalo $I$. Una \emph{primitiva} de
+  $f$ es una función derivable $g\colon I\to\R$ tal que $g'=f$.
+\end{definicion}
+
+\begin{idea}
+  El TFC dice dos cosas:
+  \begin{enumerate}[label=(\arabic*)]
+    \item las funciones continuas \emph{siempre} tienen primitiva, y se
+      obtiene integrando;
+    \item (Regla de Barrow) para integrar una función continua alcanza con
+      conocer una primitiva. Es decir: usamos lo que sabemos de derivadas
+      para calcular integrales.
+  \end{enumerate}
+\end{idea}
+
+% =====================================================================
+\clearpage
+\section{Teorema Fundamental del Cálculo}
+
+\subsection{La función integral}
+
+Si $f\colon[a,b]\to\R$ es integrable, definimos
+\[
+  F\colon[a,b]\to\R,\qquad F(x)=\int_a^x f(t)\dd t .
+\]
+
+\begin{observacion}
+  Para que $F$ esté bien definida hace falta que $f$ sea integrable en
+  $[a,x]$ para todo $x\in[a,b]$. Esto es cierto: si $f$ es integrable en
+  $[a,b]$, lo es en todo subintervalo (es lo que en el teórico llamamos
+  \emph{localmente integrable}).
+\end{observacion}
+
+\begin{ejercicio}
+  Probar que si $f$ es integrable en $[a,b]$ y $x\in[a,b]$, entonces $f$ es
+  integrable en $[a,x]$. Sugerencia: considerar
+  \[
+    g(t)=\begin{cases} f(t) & \text{si } t<x\\ 0 & \text{si } t\geq x\end{cases}
+  \]
+  \begin{enumerate}[label=(\arabic*)]
+    \item Si $P$ es una partición de $[a,b]$ que contiene a $x$, ver que
+      $S^*(g,P)-S_*(g,P)\leq S^*(f,P)-S_*(f,P)$.
+    \item Deducir que $g$ es integrable en $[a,b]$; como $g=0$ en $[x,b]$,
+      también lo es en $[a,x]$, y ahí $g=f$ salvo en un punto.
+  \end{enumerate}
+\end{ejercicio}
+
+\begin{proposicion}[Ya visto en \emph{Límites y continuidad}]
+  Si $f$ es localmente integrable en $I$ y $a\in I$, la función
+  $F(x)=\int_a^x f(t)\dd t$ es \textbf{continua} en $I$.
+\end{proposicion}
+
+El TFC mejora esto: donde $f$ es continua, $F$ no solo es continua sino
+\textbf{derivable}.
+
+\subsection{Enunciado y demostración}
+
+\begin{teorema}[Teorema Fundamental del Cálculo, TFC]
+  Sea $f\colon[a,b]\to\R$ integrable y $F(x)=\int_a^x f(t)\dd t$.
+  Si $x_0\in[a,b]$ es un punto donde $f$ es continua, entonces $F$ es
+  derivable en $x_0$ y
+  \[
+    \boxed{F'(x_0)=f(x_0)}
+  \]
+\end{teorema}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,
+    declare function={g(\x)=1.2+0.5*sin(deg(1.1*\x))+0.15*\x;}]
+  \pgfmathsetmacro{\A}{0.6}
+  \pgfmathsetmacro{\X}{3.0}
+  \pgfmathsetmacro{\H}{4.1}
+  % F(x0): celeste
+  \fill[cyan!20] (\A,0) -- plot[domain=\A:\X,samples=40] (\x,{g(\x)}) -- (\X,0) -- cycle;
+  % F(x0+h)-F(x0): rosado
+  \fill[magenta!20] (\X,0) -- plot[domain=\X:\H,samples=20] (\x,{g(\x)}) -- (\H,0) -- cycle;
+  % ejes y curva
+  \draw[-{Stealth}] (-0.2,0) -- (5,0);
+  \draw[-{Stealth}] (0,-0.2) -- (0,2.6);
+  \draw[thick,domain=0.2:4.6,smooth,samples=60] plot (\x,{g(\x)}) node[right] {$f$};
+  \draw (\A,0) -- (\A,{g(\A)}); \node[below] at (\A,0) {$a$};
+  \draw (\X,0) -- (\X,{g(\X)}); \node[below] at (\X,0) {$x_0$};
+  \draw (\H,0) -- (\H,{g(\H)}); \node[below] at (\H,0) {$x_0+h$};
+  \node at ({(\A+\X)/2},0.6) {$F(x_0)$};
+\end{tikzpicture}
+
+{\small El área rosada es $F(x_0+h)-F(x_0)=\int_{x_0}^{x_0+h}f(t)\dd t
+\approx f(x_0)\,h$.}
+\end{center}
+
+\begin{demo}
+  Miramos el cociente incremental. Por aditividad respecto al intervalo,
+  \[
+    \frac{F(x_0+h)-F(x_0)}{h}
+    =\frac1h\left(\int_a^{x_0+h}f-\int_a^{x_0}f\right)
+    =\frac1h\int_{x_0}^{x_0+h}f(t)\dd t .
+  \]
+  Escribimos $f(t)=f(x_0)+\bigl(f(t)-f(x_0)\bigr)$ y como
+  $\int_{x_0}^{x_0+h}f(x_0)\dd t=f(x_0)\,h$:
+  \[
+    \frac{F(x_0+h)-F(x_0)}{h}
+    =f(x_0)+\frac1h\int_{x_0}^{x_0+h}\bigl(f(t)-f(x_0)\bigr)\dd t .
+  \]
+  Alcanza con probar que el último término tiende a $0$ cuando $h\to0$.
+
+  Sea $\varepsilon>0$. Por continuidad de $f$ en $x_0$ existe $\delta>0$ tal
+  que $\abs{f(t)-f(x_0)}<\varepsilon$ si $\abs{t-x_0}<\delta$. Si
+  $0<\abs{h}<\delta$, todo $t$ entre $x_0$ y $x_0+h$ cumple
+  $\abs{t-x_0}<\delta$, así que
+  \begin{align*}
+    \abs*{\frac1h\int_{x_0}^{x_0+h}\bigl(f(t)-f(x_0)\bigr)\dd t}
+    &\leq\frac1{\abs h}\abs*{\int_{x_0}^{x_0+h}\abs{f(t)-f(x_0)}\dd t}\\
+    &\leq\frac1{\abs h}\,\varepsilon\abs h=\varepsilon .
+  \end{align*}
+  Como $\varepsilon$ es arbitrario, el límite es $0$ y $F'(x_0)=f(x_0)$.
+\end{demo}
+
+\begin{observacion}[Intervalos cualesquiera]
+  Sea $I$ un intervalo cualquiera (acotado o no), $a\in I$ y $f$ localmente
+  integrable en $I$. Definimos $F(x)=\int_a^x f(t)\dd t$, entendiendo
+  $\int_a^x f=-\int_x^a f$ cuando $x<a$. El TFC sigue valiendo: si $f$ es
+  continua en $x_0\in I$, entonces $F'(x_0)=f(x_0)$.
+
+  \textit{Por qué:} si $x_0\geq a$, tomamos $b\in I$ con $a\leq x_0\leq b$ y
+  aplicamos el teorema en $[a,b]$. Si $x_0<a$, tomamos $b\in I$ con
+  $b\leq x_0\leq a$ y $G(x)=\int_b^x f$; el teorema en $[b,a]$ da
+  $G'(x_0)=f(x_0)$. Como $G(x)=\int_b^a f+F(x)$ y $\int_b^a f$ es una
+  constante, $F'(x_0)=G'(x_0)$.
+\end{observacion}
+
+\begin{corolario}
+  Si $I$ es un intervalo y $f\colon I\to\R$ es continua, entonces $f$ tiene
+  primitiva en $I$: por ejemplo $F(x)=\int_a^x f(t)\dd t$, con $a\in I$
+  cualquiera.
+\end{corolario}
+
+\subsection{Una función sin primitiva}
+
+¿Hay funciones sin primitiva? Sí; la continuidad no es un detalle.
+
+\begin{ejemplo}
+  Sea $f\colon\R\to\R$, $f(x)=\begin{cases}0&\text{si }x<0\\1&\text{si }x\geq0\end{cases}$.
+  Supongamos que $g$ es una primitiva de $f$. Sumando una constante podemos
+  suponer $g(0)=0$.
+  \begin{itemize}
+    \item Si $a<0$, por Lagrange en $[a,0]$ existe $c\in(a,0)$ con
+      $\dfrac{g(0)-g(a)}{0-a}=g'(c)=f(c)=0$, luego $g(a)=0$.
+    \item Si $b>0$, por Lagrange en $[0,b]$ existe $c\in(0,b)$ con
+      $\dfrac{g(b)-g(0)}{b-0}=g'(c)=f(c)=1$, luego $g(b)=b$.
+  \end{itemize}
+  Entonces $g(x)=\begin{cases}0&x\leq0\\x&x>0\end{cases}$, que \textbf{no es
+  derivable} en $0$ (derivadas laterales $0$ y $1$). Absurdo: $f$ no tiene
+  primitiva.
+\end{ejemplo}
+
+\begin{observacion}
+  En general, una derivada no puede tener ``saltos'': por el mismo
+  argumento, una función con una discontinuidad de salto no tiene
+  primitiva.
+\end{observacion}
+
+% =====================================================================
+\clearpage
+\section{Primitivas}
+
+\subsection{Todas las primitivas difieren en una constante}
+
+El TFC da muchas primitivas: si $a,a'\in I$, tanto
+$F_a(x)=\int_a^x f$ como $F_{a'}(x)=\int_{a'}^x f$ son primitivas, y
+\[
+  F_a(x)-F_{a'}(x)=\int_a^{a'}f(t)\dd t\quad\text{(una constante).}
+\]
+
+\begin{ejemplo}
+  Para $f(x)=x$: $F_0(x)=\int_0^x t\dd t=\dfrac{x^2}{2}$ y
+  $F_1(x)=\int_1^x t\dd t=\dfrac{x^2}{2}-\dfrac12$. Toda
+  $g(x)=\dfrac{x^2}{2}+k$, $k\in\R$, es primitiva de $f$.
+\end{ejemplo}
+
+¿Hay otras primitivas además de ``una más una constante''? No.
+
+\begin{lema}
+  Si $g\colon I\to\R$ es derivable en el intervalo $I$ y $g'=0$, entonces
+  $g$ es constante.
+\end{lema}
+
+\begin{demo}
+  Sean $a<b$ en $I$. Por Lagrange existe $c\in(a,b)$ con
+  $g(b)-g(a)=g'(c)(b-a)=0$. Luego $g(a)=g(b)$.
+\end{demo}
+
+\begin{proposicion}
+  Si $g$ y $h$ son primitivas de $f$ en un intervalo $I$, entonces $g-h$ es
+  constante.
+\end{proposicion}
+
+\begin{demo}
+  $(g-h)'=f-f=0$; se aplica el lema.
+\end{demo}
+
+\begin{observacion}
+  Es esencial que $I$ sea un \emph{intervalo}. En
+  $(-\infty,0)\cup(0,+\infty)$ la función $\sgn(x)$ tiene derivada nula y no
+  es constante.
+\end{observacion}
+
+\subsection{Notación de Leibniz}
+
+\begin{notacion}
+  \[
+    g(x)=\int f(x)\dd x \quad\text{significa: ``$g$ es \emph{una} primitiva de $f$''.}
+  \]
+  \[
+    \int f(x)\dd x=g(x)+C \quad\text{significa: ``las primitivas de $f$ son las
+    funciones $g+C$, con $C$ constante''.}
+  \]
+  Por ejemplo, $\displaystyle\int\cos(x)\dd x=\sen(x)+C$.
+\end{notacion}
+
+\begin{observacion}
+  Esto \emph{no} es una igualdad de funciones (hay infinitas primitivas): es
+  una notación cómoda, no hay que leer el ``$=$'' literalmente.
+\end{observacion}
+
+\subsection{Derivada de funciones dadas por integrales}
+
+Sea $\varphi(t)=t^2\cos(t^3-1)e^{-\sen t}$ (continua en $\R$) y
+$F(x)=\int_0^x\varphi(t)\dd t$.
+
+\begin{ejemplo}[Aplicación directa]
+  Por el TFC, $F'(x)=\varphi(x)=x^2\cos(x^3-1)e^{-\sen x}$.
+  Si $G(x)=\int_1^x\varphi$, también $G'=\varphi$: de hecho
+  $F(x)=\int_0^1\varphi+G(x)$.
+\end{ejemplo}
+
+\begin{ejemplo}[Variable abajo]
+  $H(x)=\int_x^0\varphi(t)\dd t=-F(x)$, así que $H'(x)=-\varphi(x)$.
+\end{ejemplo}
+
+\begin{ejemplo}[Composición]
+  $J(x)=\int_0^{x^2}\varphi(t)\dd t=F(x^2)$. El TFC solo no alcanza, pero
+  por la regla de la cadena:
+  \[
+    J'(x)=F'(x^2)\cdot 2x=\varphi(x^2)\,2x
+    =x^4\cos(x^6-1)e^{-\sen(x^2)}\cdot 2x .
+  \]
+\end{ejemplo}
+
+\begin{ejemplo}[Ambos límites variables]
+  $K(x)=\int_{e^{-x}}^{x^2}\varphi(t)\dd t
+  =\int_0^{x^2}\varphi-\int_0^{e^{-x}}\varphi=F(x^2)-F(e^{-x})$, luego
+  \[
+    K'(x)=\varphi(x^2)\,2x-\varphi(e^{-x})\,(-e^{-x}).
+  \]
+\end{ejemplo}
+
+\begin{proposicion}
+  Sean $I,J$ intervalos, $f\colon I\to\R$ continua y $g,h\colon J\to I$
+  derivables. Entonces
+  \[
+    K(x)=\int_{h(x)}^{g(x)}f(t)\dd t
+    \quad\text{es derivable y}\quad
+    \boxed{K'(x)=f\bigl(g(x)\bigr)\,g'(x)-f\bigl(h(x)\bigr)\,h'(x)}
+  \]
+\end{proposicion}
+
+\begin{demo}
+  Fijamos $a\in I$ y $F(y)=\int_a^y f$. Entonces
+  $K(x)=F\bigl(g(x)\bigr)-F\bigl(h(x)\bigr)$. Por el TFC $F'=f$ y por la
+  regla de la cadena se obtiene la fórmula.
+\end{demo}
+
+\begin{ejercicio}[Segundo parcial, 1er sem.\ 2020]
+  Sea $F(x)=\int_0^{x^2}(e^t+1)\dd t$. Calcular $F'(2)$.
+\end{ejercicio}
+
+\begin{solucion}
+  $F=g\circ h$ con $g(y)=\int_0^y(e^t+1)\dd t$ y $h(x)=x^2$. Por el TFC
+  $g'(y)=e^y+1$, así que $F'(x)=(e^{x^2}+1)\,2x$ y
+  $F'(2)=4e^4+4$.
+\end{solucion}
+
+\begin{ejercicio}
+  Calcular $\displaystyle\lim_{x\to0}\frac{\int_0^x\sen(t^2)\dd t}{x^3}$.
+\end{ejercicio}
+
+\begin{solucion}
+  Es $\frac00$. Por l'Hôpital y el TFC:
+  $\displaystyle\lim_{x\to0}\frac{\sen(x^2)}{3x^2}=\frac13$.
+\end{solucion}
+
+% =====================================================================
+\clearpage
+\section{Regla de Barrow}
+
+\begin{teorema}[Regla de Barrow]
+  Sea $f\colon I\to\R$ continua, $a,b\in I$ y $g$ una primitiva de $f$.
+  Entonces
+  \[
+    \boxed{\int_a^b f(t)\dd t=g(b)-g(a)}
+  \]
+\end{teorema}
+
+\begin{demo}
+  Sea $F(x)=\int_a^x f$. Como $F(a)=0$, $\int_a^b f=F(b)-F(a)$. Por el TFC,
+  $F$ y $g$ son primitivas de $f$, luego $F=g+k$ para cierta constante $k$.
+  Entonces $F(b)-F(a)=\bigl(g(b)+k\bigr)-\bigl(g(a)+k\bigr)=g(b)-g(a)$.
+\end{demo}
+
+\begin{notacion}
+  $\evalua{g(x)}{a}{b}=g(b)-g(a)$.
+\end{notacion}
+
+\begin{ejemplo}
+  Como $\sen'=\cos$:
+  $\displaystyle\int_0^{\pi/2}\cos(x)\dd x=\evalua{\sen(x)}{0}{\pi/2}
+  =\sen\tfrac\pi2-\sen0=1$.
+\end{ejemplo}
+
+\begin{ejemplo}
+  Recordemos que $\log(x)=\int_1^x\frac1t\dd t$. Por el TFC,
+  $\log'(x)=\dfrac1x$ para $x>0$. Y para $0<a<b$:
+  $\displaystyle\int_a^b\frac{\dd x}{x}=\log b-\log a=\log\frac ba$.
+\end{ejemplo}
+
+\subsection*{Tabla de primitivas inmediatas}
+
+Leyendo al revés la tabla de derivadas:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{>{$}l<{$}@{\qquad}>{$}l<{$}}
+\toprule
+f(x) & \int f(x)\dd x\\
+\midrule
+x^\alpha\ (\alpha\neq-1) & \dfrac{x^{\alpha+1}}{\alpha+1}+C\\
+\dfrac1x & \log\abs{x}+C\\
+e^x & e^x+C\\
+\sen x & -\cos x+C\\
+\cos x & \sen x+C\\
+\dfrac1{1+x^2} & \arctan x+C\\
+\dfrac1{\sqrt{1-x^2}} & \operatorname{arcsen}x+C\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\clearpage
+\section{Métodos de integración}
+
+Los métodos de integración usan propiedades de la derivada para calcular
+primitivas e integrales de funciones continuas, vía la Regla de Barrow.
+
+\subsection{Integración por partes}
+
+Viene de la derivada del producto: $(fg)'=f'g+fg'$.
+
+\begin{teorema}[Integración por partes]
+  Sean $f,g$ derivables en $I$ con derivadas continuas. Entonces
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int_a^b f'(x)g(x)\dd x
+      =\evalua{f(x)g(x)}{a}{b}-\int_a^b f(x)g'(x)\dd x$
+    \item $\displaystyle\int f'(x)g(x)\dd x=f(x)g(x)-\int f(x)g'(x)\dd x$
+  \end{enumerate}
+\end{teorema}
+
+\begin{demo}
+  (1) Integramos $(fg)'=f'g+fg'$ entre $a$ y $b$ (todo es continuo) y
+  usamos Barrow a la izquierda:
+  \[
+    \evalua{f(x)g(x)}{a}{b}=\int_a^b f'g+\int_a^b fg' .
+  \]
+  (2) Poniendo $x$ en lugar de $b$:
+  $\int_a^x f'g=f(x)g(x)-\int_a^x fg'-f(a)g(a)$. Por el TFC, el lado
+  izquierdo es una primitiva de $f'g$ y $\int_a^x fg'+f(a)g(a)$ es una
+  primitiva de $fg'$. O sea: $fg$ menos una primitiva de $fg'$ es una
+  primitiva de $f'g$.
+\end{demo}
+
+\begin{idea}
+  Se elige como $f'$ un factor fácil de primitivizar y como $g$ uno que se
+  simplifique al derivar.
+\end{idea}
+
+\begin{ejemplo}
+  $\displaystyle\int_0^1 xe^x\dd x$. Tomamos $f'(x)=e^x$ ($f=e^x$),
+  $g(x)=x$:
+  \[
+    \int_0^1 xe^x\dd x=\evalua{xe^x}{0}{1}-\int_0^1 e^x\dd x
+    =e-(e-1)=1 .
+  \]
+\end{ejemplo}
+
+\begin{ejemplo}[La integral vuelve a aparecer]
+  $\displaystyle\int_0^{\pi/2}\cos x\sen x\dd x$. Con $f=g=\sen$:
+  \[
+    \int_0^{\pi/2}\cos x\sen x\dd x
+    =\evalua{\sen^2x}{0}{\pi/2}-\int_0^{\pi/2}\sen x\cos x\dd x .
+  \]
+  Despejando: $2\int_0^{\pi/2}\cos x\sen x\dd x=1$, o sea la integral vale
+  $\tfrac12$.
+\end{ejemplo}
+
+\begin{ejemplo}
+  Primitiva de $\sen^2x$. Con $f=-\cos$, $g=\sen$:
+  \begin{align*}
+    \int\sen^2x\dd x&=-\cos x\sen x+\int\cos^2x\dd x
+     =-\cos x\sen x+\int(1-\sen^2x)\dd x\\
+    &=-\cos x\sen x+x-\int\sen^2x\dd x .
+  \end{align*}
+  Despejando:
+  $\displaystyle\int\sen^2x\dd x=\frac{x-\sen x\cos x}{2}+C$.
+\end{ejemplo}
+
+\begin{ejercicio}
+  Hallar una primitiva de $\cos^2x$ y calcular $\int_0^{2\pi}\cos^2x\dd x$.
+  \comentario{resultado: $\pi$}
+\end{ejercicio}
+
+\begin{ejemplo}[Primitiva del logaritmo]
+  Escribimos $\log x=1\cdot\log x$, con $f(x)=x$, $g=\log$:
+  \[
+    \int\log x\dd x=x\log x-\int x\cdot\frac1x\dd x=x(\log x-1)+C .
+  \]
+\end{ejemplo}
+
+\begin{ejercicio}[Examen, diciembre 2023]
+  Calcular $\displaystyle\int_0^{\pi/2}\sen(x)e^{3x}\dd x$.
+\end{ejercicio}
+
+\begin{solucion}
+  Partes con $f=e^{3x}$ (derivo) y $g'=\sen$ ($g=-\cos$), dos veces:
+  \begin{align*}
+    \int\sen x\,e^{3x}\dd x&=-e^{3x}\cos x+3\int e^{3x}\cos x\dd x\\
+    &=-e^{3x}\cos x+3\Bigl(e^{3x}\sen x-3\int e^{3x}\sen x\dd x\Bigr).
+  \end{align*}
+  Despejando,
+  $\displaystyle\int\sen x\,e^{3x}\dd x=\frac{e^{3x}(3\sen x-\cos x)}{10}+C$.
+  Por Barrow:
+  \[
+    \int_0^{\pi/2}\sen(x)e^{3x}\dd x
+    =\frac{3e^{3\pi/2}}{10}-\frac{-1}{10}=\frac{1}{10}\bigl(3e^{3\pi/2}+1\bigr).
+  \]
+\end{solucion}
+
+\subsection{Sustitución o cambio de variable}
+
+Viene de la regla de la cadena: $(F\circ g)'(x)=F'\bigl(g(x)\bigr)g'(x)$.
+
+\begin{teorema}[Cambio de variable]
+  Sean $g\colon[a,b]\to\R$ con derivada continua y $f$ continua en el
+  intervalo cerrado de extremos $g(a)$ y $g(b)$ (y en la imagen de $g$).
+  Entonces
+  \[
+    \boxed{\int_{g(a)}^{g(b)}f(u)\dd u=\int_a^b f\bigl(g(x)\bigr)\,g'(x)\dd x}
+  \]
+\end{teorema}
+
+\begin{demo}
+  Sea $F$ una primitiva de $f$ (existe por ser $f$ continua). Por Barrow,
+  el lado izquierdo es $F\bigl(g(b)\bigr)-F\bigl(g(a)\bigr)$. Por la regla
+  de la cadena, $F\circ g$ es primitiva de $(f\circ g)\,g'$, así que por
+  Barrow el lado derecho también es $F\bigl(g(b)\bigr)-F\bigl(g(a)\bigr)$.
+\end{demo}
+
+\begin{notacion}
+  En la práctica se escribe $u=g(x)$, $\dd u=g'(x)\dd x$, y se
+  \textbf{cambian los límites}: $x=a\mapsto u=g(a)$, $x=b\mapsto u=g(b)$.
+  ``$\dd u=g'(x)\dd x$'' es solo una regla mnemotécnica: recuerda que no se
+  puede cambiar $\dd x$ por $\dd u$ sin más.
+\end{notacion}
+
+\begin{ejemplo}
+  Con $u=\sen x$, $\dd u=\cos x\dd x$:
+  \begin{itemize}
+    \item $\displaystyle\int_0^{\pi/2}\cos x\sen x\dd x=\int_0^1u\dd u=\frac12$
+      (igual que por partes);
+    \item $\displaystyle\int_0^{\pi/2}\cos x\sen^nx\dd x=\int_0^1u^n\dd u=\frac1{n+1}$;
+    \item $\displaystyle\int_0^{\pi/2}\cos x\,e^{\sen x}\dd x=\int_0^1e^u\dd u=e-1$;
+    \item primitiva: $\displaystyle\int_0^x\cos t\sen^3t\dd t
+      =\int_0^{\sen x}u^3\dd u=\frac{\sen^4x}{4}$
+      \comentario{verificarlo derivando}.
+  \end{itemize}
+\end{ejemplo}
+
+\begin{ejemplo}
+  $\displaystyle\int_1^4\frac{e^{\sqrt x}}{\sqrt x}\dd x$. Con $u=\sqrt x$,
+  $\dd u=\frac{\dd x}{2\sqrt x}$; $x=1\mapsto u=1$, $x=4\mapsto u=2$:
+  \[
+    \int_1^4\frac{e^{\sqrt x}}{\sqrt x}\dd x
+    =2\int_1^4 e^{\sqrt x}\frac{\dd x}{2\sqrt x}=2\int_1^2e^u\dd u
+    =2(e^2-e).
+  \]
+\end{ejemplo}
+
+\begin{ejemplo}
+  Primitiva de $\dfrac{\cos(\log(1+x))}{1+x}$ en $(-1,+\infty)$. Con
+  $u=\log(1+t)$, $\dd u=\frac{\dd t}{1+t}$:
+  \[
+    \int_0^x\frac{\cos(\log(1+t))}{1+t}\dd t=\int_0^{\log(1+x)}\cos u\dd u
+    =\sen\bigl(\log(1+x)\bigr).
+  \]
+\end{ejemplo}
+
+\begin{ejemplo}[Partes + sustitución]
+  $\displaystyle\int_0^{\pi/2}e^{2x}\cos(2x)\dd x$. Con $u=2x$:
+  $=\dfrac12\displaystyle\int_0^\pi e^u\cos u\dd u$. Por partes dos veces
+  (derivando la exponencial):
+  \[
+    \int_0^\pi e^u\cos u\dd u=-\int_0^\pi e^u\sen u\dd u
+    =-e^\pi-1-\int_0^\pi e^u\cos u\dd u,
+  \]
+  de donde $\int_0^\pi e^u\cos u\dd u=-\frac12(e^\pi+1)$ y la integral pedida
+  vale $-\frac14(e^\pi+1)$.
+\end{ejemplo}
+
+\begin{ejemplo}[Área del círculo]
+  $\displaystyle\int_{-1}^1\sqrt{1-u^2}\dd u$ es el área de medio círculo
+  de radio $1$; debería dar $\frac\pi2$. Aquí usamos el teorema ``al
+  revés'': $u=\sen x$, $\dd u=\cos x\dd x$, con $x\in[-\frac\pi2,\frac\pi2]$
+  (donde $\cos x\geq0$):
+  \[
+    \int_{-1}^1\sqrt{1-u^2}\dd u=\int_{-\pi/2}^{\pi/2}\sqrt{1-\sen^2x}\,\cos x\dd x
+    =\int_{-\pi/2}^{\pi/2}\cos^2x\dd x=\frac\pi2 .
+  \]
+\end{ejemplo}
+
+\begin{ejercicio}[Funciones hiperbólicas]
+  Sean $\cosh x=\dfrac{e^x+e^{-x}}2$ y $\senh x=\dfrac{e^x-e^{-x}}2$.
+  Probar que $\cosh^2x-\senh^2x=1$, $\cosh'=\senh$, $\senh'=\cosh$ y que
+  $\senh\colon\R\to\R$ es biyectiva. Su inversa se llama $\arcsenh$.
+\end{ejercicio}
+
+\begin{ejemplo}
+  Primitiva de $\sqrt{1+x^2}$. Con $t=\senh u$, $\dd t=\cosh u\dd u$ y los
+  límites $0\mapsto0$, $x\mapsto\arcsenh x$:
+  \[
+    \int_0^x\sqrt{1+t^2}\dd t=\int_0^{\arcsenh x}\cosh^2u\dd u
+    =\evalua{\tfrac12(\senh u\cosh u+u)}{0}{\arcsenh x}
+    =\frac{x\sqrt{1+x^2}+\arcsenh x}{2}.
+  \]
+\end{ejemplo}
+
+\begin{ejercicio}[Segundo parcial, 1er sem.\ 2020]
+  Calcular $\displaystyle\int_0^1 4\sqrt x\,e^{\sqrt{x^3}}\dd x$.
+\end{ejercicio}
+
+\begin{solucion}
+  $\sqrt{x^3}=x^{3/2}$. Con $u=x^{3/2}$, $\dd u=\frac32x^{1/2}\dd x$, o sea
+  $4\sqrt x\dd x=\frac83\dd u$; los límites quedan $0$ y $1$:
+  \[
+    \int_0^1 4\sqrt x\,e^{x^{3/2}}\dd x=\frac83\int_0^1e^u\dd u
+    =\frac83(e-1)=\frac{8e-8}{3}.
+  \]
+\end{solucion}
+
+% =====================================================================
+\clearpage
+\section{Integración de funciones racionales}
+
+Una \emph{función racional} es $R(x)=\dfrac{p(x)}{q(x)}$ con $p,q$
+polinomios (a coeficientes reales). Hay un método general para hallar sus
+primitivas.
+
+\subsection{Repaso de polinomios}
+
+\begin{itemize}
+  \item \textbf{División:} dados $p,q$ existen $c,r$ con $p=cq+r$ y
+    $\operatorname{gr}r<\operatorname{gr}q$. Ej.:
+    $x^5+x^4+2x^3-4x+1=(x^2+x+3)(x^3-x)+(x^2-x+1)$.
+  \item \textbf{Irreducibles:} en $\R[x]$ los irreducibles son los de grado
+    $1$ y los de grado $2$ sin raíces reales (discriminante negativo). Todo
+    polinomio se factoriza como producto de irreducibles. Ej.:
+    $x^4+x^3-x^2+x-2=(x-1)(x+2)(x^2+1)$.
+\end{itemize}
+
+\begin{observacion}[Paso 1: dividir]
+  Si $\operatorname{gr}p\geq\operatorname{gr}q$, dividiendo:
+  \[
+    R(x)=c(x)+\frac{r(x)}{q(x)},\qquad\operatorname{gr}r<\operatorname{gr}q .
+  \]
+  El polinomio $c$ se integra directo; alcanza con saber integrar cocientes
+  con numerador de grado menor que el denominador. Ej.:
+  \[
+    \frac{x^5+x^4+2x^3-4x+1}{x^3-x}=x^2+x+3+\frac{x^2-x+1}{x(x+1)(x-1)} .
+  \]
+\end{observacion}
+
+\subsection{Fracciones simples}
+
+\begin{teorema}[Descomposición en fracciones simples]
+  Sean $p,q$ con $\operatorname{gr}p<\operatorname{gr}q$ y
+  \[
+    q(x)=r_1(x)^{n_1}\cdots r_t(x)^{n_t}\;s_1(x)^{m_1}\cdots s_u(x)^{m_u}
+  \]
+  su factorización, con $r_i$ irreducibles de grado $1$ y $s_j$
+  irreducibles de grado $2$. Entonces $p/q$ es suma de
+  $n_1+\dots+n_t+m_1+\dots+m_u$ términos de la forma
+  \[
+    \frac{a}{r_i(x)^k}\ (1\leq k\leq n_i),
+    \qquad
+    \frac{bx+c}{s_j(x)^k}\ (1\leq k\leq m_j),
+  \]
+  con $a,b,c\in\R$.
+\end{teorema}
+
+\begin{ejemplo}[Forma de la descomposición]
+  \begin{align*}
+    q&=(x+2)(x-1)(x-5): &
+      \frac pq&=\frac{a_1}{x+2}+\frac{a_2}{x-1}+\frac{a_3}{x-5}\\
+    q&=(x+2)(x-1)(x-5)^3: &
+      \frac pq&=\frac{a_1}{x+2}+\frac{a_2}{x-1}+\frac{a_3}{x-5}
+        +\frac{a_4}{(x-5)^2}+\frac{a_5}{(x-5)^3}\\
+    q&=(x+3)(x^2+1): &
+      \frac pq&=\frac{a}{x+3}+\frac{bx+c}{x^2+1}\\
+    q&=(x+3)^2(x^2+1)^3: &
+      \frac pq&=\frac{a_1}{x+3}+\frac{a_2}{(x+3)^2}
+        +\frac{b_1x+c_1}{x^2+1}+\frac{b_2x+c_2}{(x^2+1)^2}+\frac{b_3x+c_3}{(x^2+1)^3}
+  \end{align*}
+\end{ejemplo}
+
+\subsection{Primitivas de los términos básicos}
+
+En el curso alcanza con los casos de exponente $1$ (y $\frac{a}{(x-r)^k}$,
+que es una potencia):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{>{$}l<{$}@{\qquad}>{$}l<{$}@{\qquad}l}
+\toprule
+\text{función} & \text{primitiva} & \text{cómo}\\
+\midrule
+\dfrac1{x-r} & \log\abs{x-r} & $u=x-r$\\
+\dfrac1{(x-r)^k},\ k\geq2 & \dfrac{-1}{(k-1)(x-r)^{k-1}} & potencia\\
+\dfrac{x}{x^2+1} & \tfrac12\log(x^2+1) & $u=x^2+1$\\
+\dfrac1{x^2+1} & \arctan x & derivada de la inversa de $\tan$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{ejemplo}[Irreducible de grado 2: completar cuadrados]
+  $\displaystyle\int\frac{\dd x}{x^2-2x+5}$. No tiene raíces reales.
+  Completando cuadrados y sacando factor común:
+  \[
+    x^2-2x+5=(x-1)^2+4=4\left[\Bigl(\frac{x-1}{2}\Bigr)^2+1\right].
+  \]
+  Con $u=\frac{x-1}2$, $\dd u=\frac{\dd x}2$:
+  \[
+    \int\frac{\dd x}{x^2-2x+5}=\frac14\int\frac{2\dd u}{u^2+1}
+    =\frac12\arctan\Bigl(\frac{x-1}{2}\Bigr)+C .
+  \]
+\end{ejemplo}
+
+\begin{ejercicio}
+  Sea $q(x)=x^2+bx+c$ con $b^2-4c<0$.
+  \begin{enumerate}[label=(\arabic*)]
+    \item Hallar $\alpha,\beta$ con $q(x)=(x-\alpha)^2+\beta$ y ver que
+      $\beta>0$. \comentario{$\alpha=-\frac b2$, $\beta=c-\alpha^2$}
+    \item Escribiendo $q(x)=\beta\bigl[\bigl(\frac{x-\alpha}{\sqrt\beta}\bigr)^2+1\bigr]$,
+      hallar una primitiva de $1/q$.
+      \comentario{$\frac1{\sqrt\beta}\arctan\frac{x-\alpha}{\sqrt\beta}$}
+  \end{enumerate}
+\end{ejercicio}
+
+\subsection{Cálculo de los coeficientes}
+
+\begin{ejemplo}[Igualando numeradores]
+  $\dfrac1{(x+2)(x-1)}=\dfrac A{x+2}+\dfrac B{x-1}
+  =\dfrac{A(x-1)+B(x+2)}{(x+2)(x-1)}$.
+  Hay que tener, para todo $x$:
+  \[
+    1=(A+B)x+(2B-A)\iff
+    \begin{cases}A+B=0\\-A+2B=1\end{cases}\iff A=-\tfrac13,\ B=\tfrac13 .
+  \]
+  Luego
+  $\displaystyle\int\frac{\dd x}{(x+2)(x-1)}
+  =-\frac13\log\abs{x+2}+\frac13\log\abs{x-1}+C$.
+\end{ejemplo}
+
+\begin{observacion}[``Método de la tapadita'']
+  Para factores lineales \emph{no repetidos}: multiplicando
+  $\frac1{(x+2)(x-1)}=\frac A{x+2}+\frac B{x-1}$ por $(x-1)$ y evaluando en
+  $x=1$ queda $B=\frac1{1+2}=\frac13$. En la práctica: se ``tapa'' el factor
+  $(x-1)$ y se evalúa lo que queda en su raíz. Análogamente
+  $A=\frac1{-2-1}=-\frac13$.
+
+  Ejemplo: $\dfrac1{(x+2)(x-1)(x-5)}=\dfrac A{x+2}+\dfrac B{x-1}+\dfrac C{x-5}$
+  con
+  \[
+    A=\frac1{(-3)(-7)}=\frac1{21},\quad
+    B=\frac1{(3)(-4)}=-\frac1{12},\quad
+    C=\frac1{(7)(4)}=\frac1{28}.
+  \]
+\end{observacion}
+
+\begin{ejemplo}[Con un factor de grado 2]
+  $\dfrac{2x+3}{(x+2)(x^2+1)}=\dfrac A{x+2}+\dfrac{Bx+C}{x^2+1}$. Igualando
+  numeradores:
+  \[
+    2x+3=(A+B)x^2+(2B+C)x+(A+2C)
+    \iff\begin{cases}A+B=0\\2B+C=2\\A+2C=3\end{cases}
+    \iff A=-\tfrac15,\ B=\tfrac15,\ C=\tfrac85 .
+  \]
+  ($A$ también sale por tapadita: $\frac{2(-2)+3}{(-2)^2+1}=-\frac15$.)
+\end{ejemplo}
+
+\begin{ejercicio}[Segundo parcial, 1er sem.\ 2022]
+  Calcular $\displaystyle\int_0^1\frac{4x^2+3x+3}{x^3+x^2+x+1}\dd x$.
+  (Observar que $-1$ es raíz del denominador.)
+\end{ejercicio}
+
+\begin{solucion}
+  Por Ruffini, $x^3+x^2+x+1=(x+1)(x^2+1)$. Planteamos
+  \[
+    \frac{4x^2+3x+3}{(x+1)(x^2+1)}=\frac A{x+1}+\frac{Bx+C}{x^2+1}
+    \ \Rightarrow\
+    \begin{cases}A+B=4\\B+C=3\\A+C=3\end{cases}
+    \Rightarrow A=2,\ B=2,\ C=1 .
+  \]
+  Entonces
+  \[
+    \int\frac{4x^2+3x+3}{x^3+x^2+x+1}\dd x
+    =\int\frac{2}{x+1}+\frac{2x}{x^2+1}+\frac1{x^2+1}\dd x
+    =2\log(x+1)+\log(x^2+1)+\arctan x+C
+  \]
+  y por Barrow la integral vale
+  $2\log2+\log2+\frac\pi4=3\log2+\frac\pi4$.
+\end{solucion}
+
+% =====================================================================
+\clearpage
+\section{Resumen}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{p{0.32\textwidth}p{0.6\textwidth}}
+\toprule
+\textbf{Resultado} & \textbf{Enunciado}\\
+\midrule
+TFC & $f$ integrable, continua en $x_0$ $\Rightarrow$
+  $\bigl(\int_a^x f\bigr)'(x_0)=f(x_0)$.\\
+Existencia de primitivas & $f$ continua en un intervalo $\Rightarrow$ tiene
+  primitiva.\\
+Unicidad & Dos primitivas en un intervalo difieren en una constante.\\
+Límites variables & $\bigl(\int_{h(x)}^{g(x)}f\bigr)'=f(g)\,g'-f(h)\,h'$.\\
+Barrow & $\int_a^bf=g(b)-g(a)$ si $g'=f$ y $f$ continua.\\
+Partes & $\int_a^bf'g=\evalua{fg}{a}{b}-\int_a^bfg'$.\\
+Sustitución & $\int_a^bf(g(x))g'(x)\dd x=\int_{g(a)}^{g(b)}f(u)\dd u$.\\
+Racionales & Dividir, factorizar el denominador, fracciones simples.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
